@@ -4502,10 +4502,11 @@ else {
 	}
 
 	function checkPasswordReset($mysqli) {
-		$userId = $_GET['id'];
+		$userId = (int) $_GET['id'];
 		$encryptedPassword = $_GET['ep'];
 
-		$query = $mysqli->prepare("SELECT PASSWORD_RESET_SALT FROM USER WHERE USER_ID=".$userId);
+		$query = $mysqli->prepare("SELECT PASSWORD_RESET_SALT FROM USER WHERE USER_ID=?");
+		$query->bind_param("i",$userId);
 		$query->execute();
 		$result = $query->get_result();
 		$query->free_result();
