@@ -1395,20 +1395,28 @@ else {
 	function unlinkEventSupervisors($rowNum, $mysqli) {
 		$eventList = $_SESSION["eventList"];
 		$count = 0;
-		$userIds = '-10';
+		$userIds = array(-10);
 		foreach ($eventList as $event) {
 			$user = $event['5'];
 			if ($rowNum == -1) {
 				if (!$user[0] || $user[0] == '') $user[0] = -10;
-				$userIds .= ','. $user[0];
+				$userIds[] = $user[0];
 				$event['5'] = array(null,null,null,null);
 				$event['6'] = null;
 				$eventList[$count] = $event;
 			}
 			else if ($rowNum == $count) {
-				$result = $mysqli->query("UPDATE TOURNAMENT_EVENT SET USER_ID = null WHERE TOURN_EVENT_ID = " .$event[3]);
-								$result = $mysqli->query("DELETE UR.* FROM USER_ROLE UR INNER JOIN USER U ON U.USER_ID=UR.USER_ID WHERE U.AUTO_CREATED_FLAG = 1 AND U.USER_ID = " .$user[0]);
-				$result = $mysqli->query("DELETE FROM USER WHERE AUTO_CREATED_FLAG = 1 AND USER_ID = " .$user[0]);
+				$query = $mysqli->prepare("UPDATE TOURNAMENT_EVENT SET USER_ID = null WHERE TOURN_EVENT_ID = ?");
+				$query->bind_param('i', $event[3]);
+				$query->execute();
+
+				$query = $mysqli->prepare("DELETE UR.* FROM USER_ROLE UR INNER JOIN USER U ON U.USER_ID=UR.USER_ID WHERE U.AUTO_CREATED_FLAG = 1 AND U.USER_ID = ?");
+				$query->bind_param('i', $user[0]);
+				$query->execute();
+
+				$query = $mysqli->prepare("DELETE FROM USER WHERE AUTO_CREATED_FLAG = 1 AND USER_ID = ?");
+				$query->bind_param('i', $user[0]);
+				$query->execute();
 				$event['5'] = array(null,null,null,null);
 				$event['6'] = null;
 				$eventList[$count] = $event;
@@ -1417,9 +1425,18 @@ else {
 			$count++;
 		}
 		if ($rowNum == -1) {
-			$result = $mysqli->query("UPDATE TOURNAMENT_EVENT SET USER_ID = null WHERE TOURNAMENT_ID=".$_SESSION["tournamentId"]);
-			$result = $mysqli->query("DELETE UR.* FROM USER_ROLE UR INNER JOIN USER U ON U.USER_ID=UR.USER_ID WHERE U.AUTO_CREATED_FLAG = 1 AND U.USER_ID IN (".$userIds.")");
-			$result = $mysqli->query("DELETE FROM USER WHERE AUTO_CREATED_FLAG = 1 AND USER_ID IN (".$userIds.")");
+			$query = $mysqli->prepare("UPDATE TOURNAMENT_EVENT SET USER_ID = null WHERE TOURNAMENT_ID = ?");
+			$query->bind_param('i', $_SESSION["tournamentId"]);
+			$query->execute();
+
+			$deleteRoles = $mysqli->prepare("DELETE UR.* FROM USER_ROLE UR INNER JOIN USER U ON U.USER_ID=UR.USER_ID WHERE U.AUTO_CREATED_FLAG = 1 AND U.USER_ID = ?");
+			$deleteUser = $mysqli->prepare("DELETE FROM USER WHERE AUTO_CREATED_FLAG = 1 AND USER_ID = ?");
+			foreach ($userIds as $userId) {
+				$deleteRoles->bind_param('i', $userId);
+				$deleteRoles->execute();
+				$deleteUser->bind_param('i', $userId);
+				$deleteUser->execute();
+			}
 		}
 
 
