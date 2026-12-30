@@ -1,16 +1,30 @@
-
-
-
+# Operating system files
 .DS_Store
+Thumbs.db
+Desktop.ini
 
-.DS_Store
+# PHP dependencies and environment
+/vendor/
+/lib/
+/composer.phar
+.env
+.env.*
+!.env.example
 
-.DS_Store
+# PHP caches and logs
+*.log
+php_errors.log
+.phpunit.cache/
+.phpunit.result.cache
+/coverage/
+/cache/
+/tmp/
 
-.settings/org.eclipse.wst.common.project.facet.core.xml
-
-.settings/org.eclipse.php.core.prefs
-
+# Editor and IDE files
+.idea/
+.vscode/
+*.sublime-project
+*.sublime-workspace
+.settings/
 .project
-
 .buildpath

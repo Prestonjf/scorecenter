@@ -1,0 +1,21 @@
+{
+    "name": "prestonfrazier/scorecenter",
+    "description": "Tournament event scoring and self scheduling application",
+    "version": "2.0.0",
+    "type": "project",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Preston Frazier",
+            "email": "preston@prestonfrazier.net"
+        }
+    ],
+    "require": {
+        "php": "^8.4",
+        "guzzlehttp/guzzle": "8.9.1",
+        "phpoffice/phpspreadsheet": "5.14.0"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "13.5.7"
+    }
+}

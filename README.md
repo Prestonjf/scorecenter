@@ -30,7 +30,7 @@ directory to your web hosting directory. ex) /var/www/html/
 
 **6** Modify the following file and add your database configuration. 
 
-(web hosting directory)/scorecenter/login.php
+(web hosting directory)/config/login.php
 ```
 	$db_hostname = '127.0.0.1'; // Hostname of your database server
 	$db_username = 'scorecenter_user'; // Username you created
@@ -48,7 +48,7 @@ since your last version.
 
 
 ### Application Usage & Testing: ###
-**|** The application should be available at (YOUR DOMAIN)/scorecenter/logon.php.
+**|** The application should be available at (YOUR DOMAIN)/public/logon.php.
 If the login screen loads, enter the default credentials below and click login. 
 If the application navigates to index.php (home) page, the database and application
 have been installed successfully. For security purposes, change the admin password
@@ -92,4 +92,10 @@ in the PHP.ini file and restarting your server.
 ```
 error_reporting(E_ALL);
 ini_set('display_errors', 'On');
+```
+
+### Local Development
+Run the below command from the root directory to test changes.
+```
+php -S localhost:8000
 ```
