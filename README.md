@@ -15,6 +15,7 @@ features and more! This open source application is built on PHP, MySQL, HTML, CS
 ### Application Installation ###
 **1** Download or Clone the Git repository to your web server/local machine.
 Use the most recent code or most recent tagged commit. Unzip the downloaded file if needed.
+Run `composer install --no-dev` from the repository root to install application dependencies.
 
 **2** Create a new schema in your MySQL server called score_center_db. 
 The database must be accessible by your web server.
@@ -97,5 +98,6 @@ ini_set('display_errors', 'On');
 ### Local Development
 Run the below command from the root directory to test changes.
 ```
-php -S localhost:8000
+brew services start mysql
+php -S localhost:8000 -t public/
 ```

@@ -1,31 +1,10 @@
 <?php
-/**
- * Tournament Score Center (TSC) - Tournament scoring web application.
- * Copyright (C) 2019  Preston Frazier
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this program.  If not, see http://www.gnu.org/licenses/.
- *    
- * @package: Tournament Score Center (TSC) - Tournament scoring web application.
- * @version: 1.19.1, 01.13.2019  
- * @author: Preston Frazier http://scorecenter.prestonsproductions.com/index.php 
- * @license: http://www.gnu.org/licenses/gpl-3.0.en.html GPLv3
- */
+
 	
 	include_once(__DIR__ . '/score_center_objects.php');
 	
 	function getPeriodsTable() {
-		$selfSchedule = unserialize($_SESSION["selfSchedule"]);
+		$selfSchedule = unserialize(($_SESSION["selfSchedule"] ?? null));
 		$disable = '';
 		if ($selfSchedule->getSelfScheduleOpenFlag() == 1) $disable = 'disabled';
 		
@@ -57,7 +36,7 @@
 	}
 	
 	function getEventPeriodsTable() {
-		$selfSchedule = unserialize($_SESSION["selfSchedule"]);
+		$selfSchedule = unserialize(($_SESSION["selfSchedule"] ?? null));
 		$html = '';
 		if ($selfSchedule != null AND $selfSchedule->getEventList() != null) {
 			$eventList = $selfSchedule->getEventList();
@@ -140,7 +119,7 @@
 	}
 	
 	function getMyTeams() {
-		$selfSchedule = unserialize($_SESSION["selfSchedule"]);
+		$selfSchedule = unserialize(($_SESSION["selfSchedule"] ?? null));
 		$html = '';
 		$html .= '<div style="float: left; overflow: hidden;"><label><a href="javascript: displayTeams();">Select Team: </a></label><br>';
 		
@@ -240,7 +219,7 @@
 	}
 	
 	function getScheduleOverview() {
-		$selfSchedule = unserialize($_SESSION["selfSchedule"]);
+		$selfSchedule = unserialize(($_SESSION["selfSchedule"] ?? null));
 		$count = 0;
 		$tdwidth = 10;
 		$periodMap = array();
@@ -414,7 +393,7 @@
 	}
 	
 	function getMySchedule() {
-		$selfSchedule = unserialize($_SESSION["selfSchedule"]);
+		$selfSchedule = unserialize(($_SESSION["selfSchedule"] ?? null));
 		$myTeams = array();
 		$html = '';
 		$html .= '<span class="red">*</span> = Self Schedule Event';
@@ -457,7 +436,7 @@
 	}
 	
 	function getPeriodScheduler() {
-		$selfSchedule = unserialize($_SESSION["selfSchedule"]);
+		$selfSchedule = unserialize(($_SESSION["selfSchedule"] ?? null));
 		$scheduleEventPeriodId = $selfSchedule->currentPeriodId;
 		$period = null;
 		$event = null;
@@ -577,14 +556,14 @@
 	}
 	
 	function setSelectedSelfScheduleTeam($tournTeamId) {
-		$selfSchedule = unserialize($_SESSION["selfSchedule"]);
+		$selfSchedule = unserialize(($_SESSION["selfSchedule"] ?? null));
 		$selfSchedule->tournTeamSelectedId = $tournTeamId;
 		$_SESSION["selfSchedule"] = serialize($selfSchedule);	
 	}
 	
 	// Generate Schedule Overiew PDF
 	function exportScheduleOverview() {
-		$selfSchedule = unserialize($_SESSION["selfSchedule"]);
+		$selfSchedule = unserialize(($_SESSION["selfSchedule"] ?? null));
 		$periodMap = array();
 		
 		$pdf = new FPDF();
@@ -675,7 +654,7 @@
 	}
 	
 	function exportEventSchedule($scheduleEventId) {
-		$selfSchedule = unserialize($_SESSION["selfSchedule"]);
+		$selfSchedule = unserialize(($_SESSION["selfSchedule"] ?? null));
 		if ($scheduleEventId == -1) return;
 		
 		foreach ($selfSchedule->getEventList() as $event) {
@@ -748,7 +727,7 @@
 	}
 	
 	function exportAllEventsSchedule() {
-		$selfSchedule = unserialize($_SESSION["selfSchedule"]);
+		$selfSchedule = unserialize(($_SESSION["selfSchedule"] ?? null));
 		$filename = $selfSchedule->getTournamentName(). "_Event_Schedules.csv";
 		header("Content-Disposition: attachment; filename=\"$filename\"");
 		header("Content-Type: text/csv; charset=utf-8");
@@ -820,7 +799,7 @@
 	}
 	
 	function exportMySchedule() {
-		$selfSchedule = unserialize($_SESSION["selfSchedule"]);
+		$selfSchedule = unserialize(($_SESSION["selfSchedule"] ?? null));
 		$myTeams = array();
 		
 		$filename = $selfSchedule->getTournamentName(). "_My_Schedule.csv";
@@ -867,7 +846,7 @@
 		exit;
 	}
 	
-	function unscheduleTeams($id, $mysqli) {
+	function unscheduleTeams($id, mysqli $mysqli) {
 		$result = $mysqli->query("DELETE TS.* FROM SCHEDULE_TEAM TS
 			INNER JOIN SCHEDULE_EVENT_PERIOD SEP ON SEP.SCHEDULE_EVENT_PERIOD_ID=TS.SCHEDULE_EVENT_PERIOD_ID
 			INNER JOIN SCHEDULE_EVENT SE ON SE.SCHEDULE_EVENT_ID=SEP.SCHEDULE_EVENT_ID
@@ -875,7 +854,7 @@
 			WHERE TTS.TOURNAMENT_ID=".$id);
 	}
 	
-	function resetSelfSchedule($id, $mysqli) {
+	function resetSelfSchedule($id, mysqli $mysqli) {
 		$result = $mysqli->query("DELETE TS.* FROM SCHEDULE_TEAM TS
 			INNER JOIN SCHEDULE_EVENT_PERIOD SEP ON SEP.SCHEDULE_EVENT_PERIOD_ID=TS.SCHEDULE_EVENT_PERIOD_ID
 			INNER JOIN SCHEDULE_EVENT SE ON SE.SCHEDULE_EVENT_ID=SEP.SCHEDULE_EVENT_ID

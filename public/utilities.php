@@ -1,27 +1,4 @@
 <?php
-/**
- * Tournament Score Center (TSC) - Tournament scoring web application.
- * Copyright (C) 2019 Preston Frazier
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this program.  If not, see http://www.gnu.org/licenses/.
- *
- * @package: Tournament Score Center (TSC) - Tournament scoring web application.
- * @version: 1.19.1, 01.13.2019
- * @author: Preston Frazier http://scorecenter.prestonsproductions.com/index.php
- * @license: http://www.gnu.org/licenses/gpl-3.0.en.html GPLv3
- */
-
 
 	session_start();
 	include_once(__DIR__ . '/../src/score_center_objects.php');
@@ -108,17 +85,17 @@
 	<tr>
 	<td width="15%"><label for="registerCodeSupervisor">Registration Code (Supervisor):<span class="red">*</span></label></td>
 	<td width="35%">
-	<input type="text" size="20" class="form-control" name="registerCodeSupervisor" id="registerCodeSupervisor" value=<?php echo '"'.$_SESSION["registerCodeSupervisor"].'"' ?>></td>
+	<input type="text" size="20" class="form-control" name="registerCodeSupervisor" id="registerCodeSupervisor" value=<?php echo '"'.($_SESSION["registerCodeSupervisor"] ?? null).'"' ?>></td>
 	<td width="15%"><label for="registerCodeVerifier">Registration Code (Verifier):<span class="red">*</span></label></td>
 	<td width="35%">
-	<input type="text" size="20" class="form-control" name="registerCodeVerifier" id="registerCodeVerifier" value=<?php echo '"'.$_SESSION["registerCodeVerifier"].'"' ?>></td>
+	<input type="text" size="20" class="form-control" name="registerCodeVerifier" id="registerCodeVerifier" value=<?php echo '"'.($_SESSION["registerCodeVerifier"] ?? null).'"' ?>></td>
 	</tr>
 	<tr>
 	<td width="15%"><label for="registerCodeAdmin">Registration Code (Admin):<span class="red">*</span></label></td>
 	<td width="35%">
-	<input type="text" size="20" class="form-control" name="registerCodeAdmin" id="registerCodeAdmin" value=<?php echo '"'.$_SESSION["registerCodeAdmin"].'"' ?>></td>
+	<input type="text" size="20" class="form-control" name="registerCodeAdmin" id="registerCodeAdmin" value=<?php echo '"'.($_SESSION["registerCodeAdmin"] ?? null).'"' ?>></td>
 	<td width="15%"><label for="resetPassword">Reset Password:<span class="red">*</span></label></td>
-	<td width="35%"><input type="text"  size="100" class="form-control" name="resetPassword" id="resetPassword" value=<?php echo '"'.$_SESSION["resetPassword"].'"' ?>></td>
+	<td width="35%"><input type="text"  size="100" class="form-control" name="resetPassword" id="resetPassword" value=<?php echo '"'.($_SESSION["resetPassword"] ?? null).'"' ?>></td>
 	</tr>
 	</table>
 	</fieldset>
@@ -129,28 +106,28 @@
 	<tr>
 	<td width="15%"><label for="emailHost">Host: </label></td>
 	<td width="35%">
-	<input type="text" size="20" class="form-control" name="emailHost" id="emailHost" placeholder="smtp.scorecenter.com" value=<?php echo '"'.$_SESSION["emailHost"].'"' ?>></td>
+	<input type="text" size="20" class="form-control" name="emailHost" id="emailHost" placeholder="smtp.scorecenter.com" value=<?php echo '"'.($_SESSION["emailHost"] ?? null).'"' ?>></td>
 	<td width="15%"><label for="emailPort">Port: </label></td>
 	<td width="35%">
-	<input type="text" size="20" class="form-control" name="emailPort" id="emailPort" placeholder="587" value=<?php echo '"'.$_SESSION["emailPort"].'"' ?>></td>
+	<input type="text" size="20" class="form-control" name="emailPort" id="emailPort" placeholder="587" value=<?php echo '"'.($_SESSION["emailPort"] ?? null).'"' ?>></td>
 	</tr>
 	<tr>
 	<td width="15%"><label for="smtpSecure">SMTP Security: </label></td>
 	<td width="35%">
 			<select class="form-control" name="smtpSecure" id="smtpSecure">
-			<option value="tls" <?php if ($_SESSION["smtpSecure"] == 'tls') echo 'selected'; ?> >TLS</option>
-			<option value="ssl" <?php if ($_SESSION["smtpSecure"] == 'ssl') echo 'selected'; ?>>SSL</option>
+			<option value="tls" <?php if (($_SESSION["smtpSecure"] ?? null) == 'tls') echo 'selected'; ?> >TLS</option>
+			<option value="ssl" <?php if (($_SESSION["smtpSecure"] ?? null) == 'ssl') echo 'selected'; ?>>SSL</option>
 			</select></td>
 	<td width="15%"><label for="senderEmail">Sender Email: </label></td>
-	<td width="35%"><input type="text" size="20" class="form-control" name="senderEmail" id="senderEmail" placeholder="sender@scorecenter.com" value=<?php echo '"'.$_SESSION["senderEmail"].'"' ?>></td>
+	<td width="35%"><input type="text" size="20" class="form-control" name="senderEmail" id="senderEmail" placeholder="sender@scorecenter.com" value=<?php echo '"'.($_SESSION["senderEmail"] ?? null).'"' ?>></td>
   </tr>
 	<tr>
 	<td width="15%"><label for="emailUsername">Username: </label></td>
 	<td width="35%">
-	<input type="text" size="20" class="form-control" name="emailUsername" id="emailUsername" placeholder="noreply@scorecenter.com" value=<?php echo '"'.$_SESSION["emailUsername"].'"' ?>></td>
+	<input type="text" size="20" class="form-control" name="emailUsername" id="emailUsername" placeholder="noreply@scorecenter.com" value=<?php echo '"'.($_SESSION["emailUsername"] ?? null).'"' ?>></td>
 	<td width="15%"><label for="emailPassword">Password: </label></td>
 	<td width="35%">
-	<input type="password" size="20" class="form-control" name="emailPassword" id="emailPassword" value=<?php echo '"'.$_SESSION["emailPassword"].'"' ?>></td>
+	<input type="password" size="20" class="form-control" name="emailPassword" id="emailPassword" value=<?php echo '"'.($_SESSION["emailPassword"] ?? null).'"' ?>></td>
 	</tr>
 	</table>
 	<br />
@@ -162,11 +139,11 @@
 	<table width="100%" class="borderless">
 	<tr><td width="100%"><label for="accountCreationEmail">Account Creation Message: </label></td></tr>
 	<tr><td width="100%">
-	<textarea class="form-control"  name="accountCreationEmail" id="accountCreationEmail" spellcheck="true" rows="5" cols="100"><?php echo $_SESSION["accountCreationEmail"];?></textarea>
+	<textarea class="form-control"  name="accountCreationEmail" id="accountCreationEmail" spellcheck="true" rows="5" cols="100"><?php echo ($_SESSION["accountCreationEmail"] ?? null);?></textarea>
 	</td></tr>
 	<tr><td width="100%"><label for="passwordResetMessage">Password Reset Message: </label></td></tr>
 	<tr><td width="100%">
-	<textarea class="form-control"  name="passwordResetMessage" id="passwordResetMessage" spellcheck="true" rows="5" cols="100"><?php echo $_SESSION["passwordResetMessage"];?></textarea>
+	<textarea class="form-control"  name="passwordResetMessage" id="passwordResetMessage" spellcheck="true" rows="5" cols="100"><?php echo ($_SESSION["passwordResetMessage"] ?? null);?></textarea>
 	</td></tr>
 	</table>
 	</fieldset>

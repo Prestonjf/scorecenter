@@ -1,26 +1,5 @@
 <?php 
-/**
- * Tournament Score Center (TSC) - Tournament scoring web application.
- * Copyright (C) 2019  Preston Frazier
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this program.  If not, see http://www.gnu.org/licenses/.
- *    
- * @package: Tournament Score Center (TSC) - Tournament scoring web application.
- * @version: 1.19.1, 01.13.2019 
- * @author: Preston Frazier http://scorecenter.prestonsproductions.com/index.php 
- * @license: http://www.gnu.org/licenses/gpl-3.0.en.html GPLv3
- */
+
     	
 	
 	session_start(); 
@@ -36,7 +15,7 @@
 		exit();
 	}
 	
-	if ($_SESSION["accountMode"] != 'create' and $_SESSION["accountMode"] != 'update') {
+	if (($_SESSION["accountMode"] ?? null) != 'create' and ($_SESSION["accountMode"] ?? null) != 'update') {
 		header("location: index.php");
 		exit(); 
 	}
@@ -62,7 +41,7 @@
 	}
   
 	function validate(role) {
-	var mode = '<?php echo $_SESSION["accountMode"]; ?>';
+	var mode = '<?php echo ($_SESSION["accountMode"] ?? null); ?>';
 		if (mode == 'create') {
 			if ($("#firstName").val().trim() == '' || $("#lastName").val().trim() == '' || $("#userName").val().trim() == ''
 			|| $("#password").val().trim() == '' || $("#vPassword").val().trim() == '') {
@@ -150,31 +129,31 @@
       <div id="messages" class="alert alert-success" role="alert" style="display: none;"></div>
      
      <h1>Manage Account</h1>
-     <h4>Action: <?php if ($_SESSION["accountMode"] != null and $_SESSION["accountMode"] == 'create') echo 'Create'; else echo 'Update';?></h4>
+     <h4>Action: <?php if (($_SESSION["accountMode"] ?? null) != null and ($_SESSION["accountMode"] ?? null) == 'create') echo 'Create'; else echo 'Update';?></h4>
 	<table class="table table-hover"> 
 		<tr>
 			<td width="25%"><label for="firstName">First Name:<span class="red">*</span></label></td>
-			<td width="25%"><input type="text" size="40" class="form-control" name="firstName" id="firstName" value="<?php echo $_SESSION["firstName"]; ?>"></td>
+			<td width="25%"><input type="text" size="40" class="form-control" name="firstName" id="firstName" value="<?php echo ($_SESSION["firstName"] ?? null); ?>"></td>
 			<td width="25%"><label for="lastName">Last Name:<span class="red">*</span></label></td>
-			<td width="25%"><input type="text" size="40" class="form-control" name="lastName" id="lastName" value="<?php echo $_SESSION["lastName"]; ?>"></td>
+			<td width="25%"><input type="text" size="40" class="form-control" name="lastName" id="lastName" value="<?php echo ($_SESSION["lastName"] ?? null); ?>"></td>
 		</tr>
 		<tr>
 			<td width="25%"><label for="userName">User Name / Email:<span class="red">*</span></label></td>
 			<td width="25%"><input type="text" size="40" class="form-control" name="userName" id="userName" onblur="validateEmail(this)" 
-							placeholder="john@doe.com"	value="<?php echo $_SESSION["userName"]; ?>"></td>
-			<?php $navigationHandler = unserialize($_SESSION["navigationHandler"]);
+							placeholder="john@doe.com"	value="<?php echo ($_SESSION["userName"] ?? null); ?>"></td>
+			<?php $navigationHandler = unserialize(($_SESSION["navigationHandler"] ?? null));
 				$navRole;
 				if ($navigationHandler AND $navigationHandler->parameters) $navRole = $navigationHandler->parameters[0];
 				
 			?>
-			<?php if ($_SESSION["accountMode"] == 'create' AND $navRole AND $navRole != '') { 
+			<?php if (($_SESSION["accountMode"] ?? null) == 'create' AND $navRole AND $navRole != '') { 
 					echo '<td width="25%"><label for="regCode">Role:</label></td>';
 					echo '<td width="25%">'.$navRole.'</td>';
-			 	} else if ($_SESSION["accountMode"] == 'create') { ?>
+			 	} else if (($_SESSION["accountMode"] ?? null) == 'create') { ?>
 				<td width="25%"><label for="regCode">Registration Code:<span class="red">*</span></label></td>
 				<td width="25%"><input type="text" autocomplete="off" size="40" class="form-control" name="regCode" id="regCode"></td>
-			<?php } else if (unserialize($_SESSION["userSessionInfo"])) { 
-				$userSessionInfo = unserialize($_SESSION["userSessionInfo"]);
+			<?php } else if (unserialize(($_SESSION["userSessionInfo"] ?? null))) { 
+				$userSessionInfo = unserialize(($_SESSION["userSessionInfo"] ?? null));
 				$userRole = $userSessionInfo->getRole();
 				echo '<td width="25%"><label for="regCode">Role:</label></td>';
 				echo '<td width="25%">'.$userRole.'</td>';
@@ -188,41 +167,41 @@
 		<tr>
 			<td width="25%"><label for="userName">Phone Number: </label></td>
 			<td width="25%"><input type="text" size="40" class="form-control" name="userPhoneNumber" id="userPhoneNumber" onblur="validatePhoneNumber(this)"
-							placeholder="xxx-xxx-xxxx" value="<?php echo $_SESSION["userPhoneNumber"]; ?>"></td>
+							placeholder="xxx-xxx-xxxx" value="<?php echo ($_SESSION["userPhoneNumber"] ?? null); ?>"></td>
 			<td width="25%"><label for="state">State: </label></td>
 			<td width="25%"><select class="form-control" name="state" id="state" >
 			<option value=""></option>
 			<?php
-			if ($_SESSION["stateCodeList"] != null) {	
-				$results = $_SESSION["stateCodeList"];
+			if (($_SESSION["stateCodeList"] ?? null) != null) {	
+				$results = ($_SESSION["stateCodeList"] ?? null);
 				foreach($results as $row) {	
-					echo '<option value="'.$row['REF_DATA_CODE'].'" '; if($_SESSION["state"] == $row['REF_DATA_CODE']){echo("selected");} echo '>'.$row['DISPLAY_TEXT'].'</option>';
+					echo '<option value="'.$row['REF_DATA_CODE'].'" '; if(($_SESSION["state"] ?? null) == $row['REF_DATA_CODE']){echo("selected");} echo '>'.$row['DISPLAY_TEXT'].'</option>';
 				}
 			}
 			?>
 		</select></td>
 		</tr>
 		<tr>
-			<td width="25%"><label for="password">Password:<?php if ($_SESSION["accountMode"] == 'create') { ?><span class="red">*</span><?php } ?></label></td>
-			<td width="25%"><input type="password" size="40" class="form-control" name="password" id="password" value="<?php echo $_SESSION["password"]; ?>"></td>
-			<td width="25%"><label for="vPassword">Verify Password:<?php if ($_SESSION["accountMode"] == 'create') { ?><span class="red">*</span><?php } ?></label></td>
-			<td width="25%"><input type="password" size="40" class="form-control" name="vPassword" id="vPassword" value="<?php echo $_SESSION["vPassword"]; ?>"></td>
+			<td width="25%"><label for="password">Password:<?php if (($_SESSION["accountMode"] ?? null) == 'create') { ?><span class="red">*</span><?php } ?></label></td>
+			<td width="25%"><input type="password" size="40" class="form-control" name="password" id="password" value="<?php echo ($_SESSION["password"] ?? null); ?>"></td>
+			<td width="25%"><label for="vPassword">Verify Password:<?php if (($_SESSION["accountMode"] ?? null) == 'create') { ?><span class="red">*</span><?php } ?></label></td>
+			<td width="25%"><input type="password" size="40" class="form-control" name="vPassword" id="vPassword" value="<?php echo ($_SESSION["vPassword"] ?? null); ?>"></td>
 		</tr>
 
 		</table>
 		
 		<?php 
 			// Confirmation Email Checkbox
-			if ($_SESSION["accountMode"] == 'create') {
+			if (($_SESSION["accountMode"] ?? null) == 'create') {
 				echo '<input type="checkbox" id="emailConfirmationFlag" name="emailConfirmationFlag" ';
-				if ($_SESSION["emailConfirmationFlag"] == '1') echo 'checked ';
+				if (($_SESSION["emailConfirmationFlag"] ?? null) == '1') echo 'checked ';
 				echo ' value="1"> <label for="emailConfirmationFlag">Send Email Confirmation </label><br><br> ';
 			}
 		?>	
 		
-		<?php if ($_SESSION["accountMode"] == 'create' AND $navigationHandler) { ?>
+		<?php if (($_SESSION["accountMode"] ?? null) == 'create' AND $navigationHandler) { ?>
 			<input type="button" class="btn btn-xs btn-danger" name="createNewAccount" id="save" onclick="validate('<?php echo $navRole; ?>');" tabindex="1" value="Create Account & Link"/>
-		<?php } else if ($_SESSION["accountMode"] == 'create') {?>
+		<?php } else if (($_SESSION["accountMode"] ?? null) == 'create') {?>
 			<input type="button" class="btn btn-xs btn-danger" name="createNewAccount" id="save" onclick="validate('<?php echo $navRole; ?>');" tabindex="1" value="Create Account"/>
 		<?php } else { ?>
 			<input type="button" class="btn btn-xs btn-danger" name="updateAccount" id="save" onclick="validate('');" tabindex="1" value="Update Account"/>
@@ -242,10 +221,10 @@
     <!-- Include all compiled plugins (below), or include individual files as needed -->
     <script src="js/bootstrap.min.js"></script>
     	<script type="text/javascript">
-		<?php if ($_SESSION["createAccountError"] != null) { ?>
-		<?php if ($_SESSION["createAccountError"] == 'error1') { ?>
+		<?php if (($_SESSION["createAccountError"] ?? null) != null) { ?>
+		<?php if (($_SESSION["createAccountError"] ?? null) == 'error1') { ?>
 			displayError("<strong>Create Account Validation:</strong> Email Address has already been registered.");
-		<?php } else if ($_SESSION["createAccountError"] == 'error2') {  ?>
+		<?php } else if (($_SESSION["createAccountError"] ?? null) == 'error2') {  ?>
 			displayError("<strong>Create Account Validation:</strong> Registration code is incorrect.");
 		<?php } ?>
 	<?php $_SESSION["createAccountError"] = null; } ?>

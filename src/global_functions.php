@@ -1,31 +1,10 @@
 <?php
-/**
- * Tournament Score Center (TSC) - Tournament scoring web application.
- * Copyright (C) 2019  Preston Frazier
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this program.  If not, see http://www.gnu.org/licenses/.
- *    
- * @package: Tournament Score Center (TSC) - Tournament scoring web application.
- * @version: 1.19.1, 01.13.2019 
- * @author: Preston Frazier http://scorecenter.prestonsproductions.com/index.php 
- * @license: http://www.gnu.org/licenses/gpl-3.0.en.html GPLv3
- */
+
  
 	// Display Page Level Errors
 	function displayErrors() {
-		if ($_SESSION['scorecenter_errors'] != null) {
-		    $errors = $_SESSION['scorecenter_errors'];
+		if (($_SESSION['scorecenter_errors'] ?? null) != null) {
+		    $errors = ($_SESSION['scorecenter_errors'] ?? null);
 		    foreach($errors as $error) {
 			    echo '<script type="text/javascript">displayError("'.$error.'");</script>';
 			    break;
@@ -36,8 +15,8 @@
 	
 	// Display Page Level Succes Messages
 	function displayMsgs() {
-		if ($_SESSION['scorecenter_msgs'] != null) {
-		    $msgs = $_SESSION['scorecenter_msgs'];
+		if (($_SESSION['scorecenter_msgs'] ?? null) != null) {
+		    $msgs = ($_SESSION['scorecenter_msgs'] ?? null);
 		    foreach($msgs as $msg) {
 			    echo '<script type="text/javascript">displaySuccess("'.$msg.'");</script>';
 			    break;
@@ -125,19 +104,19 @@
 		$html .= '<tr><td><label for="fromDate">From Date: </label></td>';
 		
 		$html .= '<td><div class="controls"><div class="input-group">
-	<input type="text" size="20" class="date-picker form-control" readonly="true" name="fromDate" id="fromDate" value='; $html .= '"'.$_SESSION["fromTournamentDate"].'"' ; $html .= '>
+	<input type="text" size="20" class="date-picker form-control" readonly="true" name="fromDate" id="fromDate" value='; $html .= '"'.($_SESSION["fromTournamentDate"] ?? null).'"' ; $html .= '>
 	<label for="fromDate" class="input-group-addon btn"><span class="glyphicon glyphicon-calendar"></span>
 	</div></div></td>';
 	
 		$html .= '<td for="toDate"><label>To Date: </label></td>';
 		$html .= '<td><div class="controls"><div class="input-group">
-	<input type="text" size="20" class="date-picker form-control" readonly="true" name="toDate" id="toDate" value='; $html .= '"'.$_SESSION["toTournamentDate"].'"'; $html .= '>
+	<input type="text" size="20" class="date-picker form-control" readonly="true" name="toDate" id="toDate" value='; $html .= '"'.($_SESSION["toTournamentDate"] ?? null).'"'; $html .= '>
 	<label for="toDate" class="input-group-addon btn"><span class="glyphicon glyphicon-calendar"></span>
 	</div></div></td></tr>';
 		
 		$html .= '<tr><td><label for="tournamentsNumber">Limit Result Count: </label></td>';
 		$html .= '<td><input type="number" class="form-control" size="10" onkeydown="limit(this);" onkeyup="limit(this);" name="tournamentsNumber" id="tournamentsNumber" min="0" max="999"
-		step="1" value='; $html .= '"'.$_SESSION["tournamentsNumber"].'"'; $html .= '></td>';
+		step="1" value='; $html .= '"'.($_SESSION["tournamentsNumber"] ?? null).'"'; $html .= '></td>';
 		
 		$html .= '<td colspan="2" align="right";></td></tr>';
 		$html .= '</table></div><br>';
@@ -149,23 +128,23 @@
 		$html = '<div class="headerstyle">';
 		$html .= '<table width="100%" class="borderless">';
 		$html .= '<tr><td><label for="teamFilterName">Team Name: </label></td>';
-		$html .= '<td><input type="text" size="20" class="form-control" name="teamFilterName" id="teamFilterName" value="'.$_SESSION["teamFilterName"].'"></td>';
+		$html .= '<td><input type="text" size="20" class="form-control" name="teamFilterName" id="teamFilterName" value="'.($_SESSION["teamFilterName"] ?? null).'"></td>';
 		$html .= '<td><label for="filterDivision">Division: </label></td>';
 		$html .= '<td><select class="form-control" name="filterDivision" id="filterDivision" >
 			<option value=""></option>
-			<option value="A"'; if($_SESSION["filterDivision"] == 'A'){$html .= ' selected ';}$html .= ' >A</option>
-			<option value="B"'; if($_SESSION["filterDivision"] == 'B'){$html .= ' selected ';}$html .= ' >B</option>
-			<option value="C"'; if($_SESSION["filterDivision"] == 'C'){$html .= ' selected ';}$html .= ' >C</option>
+			<option value="A"'; if(($_SESSION["filterDivision"] ?? null) == 'A'){$html .= ' selected ';}$html .= ' >A</option>
+			<option value="B"'; if(($_SESSION["filterDivision"] ?? null) == 'B'){$html .= ' selected ';}$html .= ' >B</option>
+			<option value="C"'; if(($_SESSION["filterDivision"] ?? null) == 'C'){$html .= ' selected ';}$html .= ' >C</option>
 			</select></td></tr>';
 			
 		$html .= '<tr><td><label for="filterState">Team State: </label></td>';
 		$html .= '<td><select class="form-control" name="filterState" id="filterState" >
 			<option value=""></option>';
 
-			if ($_SESSION["stateCodeList"] != null) {	
-				$results = $_SESSION["stateCodeList"];
+			if (($_SESSION["stateCodeList"] ?? null) != null) {	
+				$results = ($_SESSION["stateCodeList"] ?? null);
 				foreach($results as $row) {	
-					$html .= '<option value="'.$row['REF_DATA_CODE'].'" '; if($_SESSION["filterState"] == $row['REF_DATA_CODE']){$html .=' selected ';} $html .= '>'.$row['DISPLAY_TEXT'].'</option>';
+					$html .= '<option value="'.$row['REF_DATA_CODE'].'" '; if(($_SESSION["filterState"] ?? null) == $row['REF_DATA_CODE']){$html .=' selected ';} $html .= '>'.$row['DISPLAY_TEXT'].'</option>';
 				}
 			}
 		$html .= '</select></td>';
@@ -174,18 +153,18 @@
 		$html .= '<td><select class="form-control" name="filterRegion" id="filterRegion" >
 			<option value=""></option>';
 
-			if ($_SESSION["regionCodeList"] != null) {	
-				$results = $_SESSION["regionCodeList"];
+			if (($_SESSION["regionCodeList"] ?? null) != null) {	
+				$results = ($_SESSION["regionCodeList"] ?? null);
 				foreach($results as $row) {	
-					$html .= '<option value="'.$row['REF_DATA_CODE'].'" '; if($_SESSION["filterRegion"] == $row['REF_DATA_CODE']){$html .= ' selected ';} $html .= '>'.$row['DISPLAY_TEXT'].'</option>';
+					$html .= '<option value="'.$row['REF_DATA_CODE'].'" '; if(($_SESSION["filterRegion"] ?? null) == $row['REF_DATA_CODE']){$html .= ' selected ';} $html .= '>'.$row['DISPLAY_TEXT'].'</option>';
 				}
 			}
 
 		$html .= '</select></td></tr>';
 		
 		$html .= '<tr><td><label for="filterMyTeams">Team Filter: </label></td>';
-		$html .= '<td><input type="radio"  name="filterMyTeams" id="filterMyTeams1" value="NO"'; if($_SESSION["filterMyTeams"] == 'NO'){$html .= ' checked ';}$html .= '> <label class="radio1" for="filterMyTeams1">All Teams</label>&nbsp;&nbsp;
-	<input type="radio" name="filterMyTeams" id="filterMyTeams2" value="YES"'; if($_SESSION["filterMyTeams"] == 'YES'){$html .= ' checked ';} $html .= '> <label class="radio1" for="filterMyTeams2">My Teams</label>&nbsp;&nbsp;</td>';
+		$html .= '<td><input type="radio"  name="filterMyTeams" id="filterMyTeams1" value="NO"'; if(($_SESSION["filterMyTeams"] ?? null) == 'NO'){$html .= ' checked ';}$html .= '> <label class="radio1" for="filterMyTeams1">All Teams</label>&nbsp;&nbsp;
+	<input type="radio" name="filterMyTeams" id="filterMyTeams2" value="YES"'; if(($_SESSION["filterMyTeams"] ?? null) == 'YES'){$html .= ' checked ';} $html .= '> <label class="radio1" for="filterMyTeams2">My Teams</label>&nbsp;&nbsp;</td>';
 		$html .= '<td><label></label></td>';
 		$html .= '<td></td></tr>';
 		$html .= '</table></div><br>';
@@ -197,11 +176,11 @@
 		$html = '<div class="headerstyle">';
 		$html .= '<table width="100%" class="borderless">';
 		$html .= '<tr><td><label for="eventName">Event Name: </label></td>';
-		$html .= '<td><input type="text" size="20" class="form-control" name="eventName" id="eventName" value="'.$_SESSION["eventFilterName"].'"></td>';
+		$html .= '<td><input type="text" size="20" class="form-control" name="eventName" id="eventName" value="'.($_SESSION["eventFilterName"] ?? null).'"></td>';
 		$html .= '<td><label for="filterMyEvents">Event Filter: </label></td>';
-		$html .= '<td><input type="radio"  name="filterMyEvents" id="filterMyEvents1" value="OFFICIAL"'; if($_SESSION["filterMyEvents"] == 'OFFICIAL'){$html .=' checked ';} $html .='> <label class="radio1" for="filterMyEvents1">Official Events</label>&nbsp;&nbsp;
-	<input type="radio" name="filterMyEvents" id="filterMyEvents2" value="MY"'; if($_SESSION["filterMyEvents"] == 'MY'){$html .=' checked ';} $html .='> <label class="radio1" for="filterMyEvents2">My Events</label>&nbsp;&nbsp;
-	<input type="radio"  name="filterMyEvents" id="filterMyEvents3" value="ALL"'; if($_SESSION["filterMyEvents"] == 'ALL'){$html .=' checked ';}$html .='> <label class="radio1" for="filterMyEvents3">All Events</label>&nbsp;&nbsp;</td></tr>';
+		$html .= '<td><input type="radio"  name="filterMyEvents" id="filterMyEvents1" value="OFFICIAL"'; if(($_SESSION["filterMyEvents"] ?? null) == 'OFFICIAL'){$html .=' checked ';} $html .='> <label class="radio1" for="filterMyEvents1">Official Events</label>&nbsp;&nbsp;
+	<input type="radio" name="filterMyEvents" id="filterMyEvents2" value="MY"'; if(($_SESSION["filterMyEvents"] ?? null) == 'MY'){$html .=' checked ';} $html .='> <label class="radio1" for="filterMyEvents2">My Events</label>&nbsp;&nbsp;
+	<input type="radio"  name="filterMyEvents" id="filterMyEvents3" value="ALL"'; if(($_SESSION["filterMyEvents"] ?? null) == 'ALL'){$html .=' checked ';}$html .='> <label class="radio1" for="filterMyEvents3">All Events</label>&nbsp;&nbsp;</td></tr>';
 		$html .= '</table></div><br>';
 		return $html;
 	}
@@ -211,24 +190,24 @@
 		$html = '<div class="headerstyle">';
 		$html .= '<table width="100%" class="borderless">';
 		$html .= '<tr><td><label for="userFirstName">First Name: </label></td>';
-		$html .= '<td><input type="text" size="20" class="form-control" name="userFirstName" id="userFirstName" value="'.$_SESSION["userFirstName"].'"></td>';
+		$html .= '<td><input type="text" size="20" class="form-control" name="userFirstName" id="userFirstName" value="'.($_SESSION["userFirstName"] ?? null).'"></td>';
 		$html .= '<td><label for="userLastName">Last Name: </label></td>';
-		$html .= '<td><input type="text" size="20" class="form-control" name="userLastName" id="userLastName" value="'.$_SESSION["userLastName"].'"></td></tr>';
+		$html .= '<td><input type="text" size="20" class="form-control" name="userLastName" id="userLastName" value="'.($_SESSION["userLastName"] ?? null).'"></td></tr>';
 		$html .= '<tr><td><label for="userRole">Role: </label></td>';
 		$html .= '<td><select class="form-control" name="userRole" id="userRole" >
-			<option value="" '; if ($_SESSION["userRole"] == null or $_SESSION["userRole"] == '') $html .= ' selected '; $html .= '></option>
-			<option value="SUPERUSER" '; if ($_SESSION["userRole"] == 'SUPERUSER') $html .= ' selected '; $html .= ' >Super User</option>
-			<option value="ADMIN" '; if ($_SESSION["userRole"] == 'ADMIN') $html .= ' selected '; $html .= ' >Admin</option>
-			<option value="VERIFIER" '; if ($_SESSION["userRole"] == 'VERIFIER') $html .=  ' selected '; $html .= ' >Verifier</option>
-			<option value="SUPERVISOR" '; if ($_SESSION["userRole"] == 'SUPERVISOR') $html .= ' selected '; $html .= ' >Supervisor</option>
-			<option value="COACH" '; if ($_SESSION["userRole"] == 'COACH') $html .= ' selected '; $html .= ' >Coach</option>
+			<option value="" '; if (($_SESSION["userRole"] ?? null) == null or ($_SESSION["userRole"] ?? null) == '') $html .= ' selected '; $html .= '></option>
+			<option value="SUPERUSER" '; if (($_SESSION["userRole"] ?? null) == 'SUPERUSER') $html .= ' selected '; $html .= ' >Super User</option>
+			<option value="ADMIN" '; if (($_SESSION["userRole"] ?? null) == 'ADMIN') $html .= ' selected '; $html .= ' >Admin</option>
+			<option value="VERIFIER" '; if (($_SESSION["userRole"] ?? null) == 'VERIFIER') $html .=  ' selected '; $html .= ' >Verifier</option>
+			<option value="SUPERVISOR" '; if (($_SESSION["userRole"] ?? null) == 'SUPERVISOR') $html .= ' selected '; $html .= ' >Supervisor</option>
+			<option value="COACH" '; if (($_SESSION["userRole"] ?? null) == 'COACH') $html .= ' selected '; $html .= ' >Coach</option>
 			</select></td>';
 		if ($isSuperUser) {
 			$html .= '<td><label for="autoCreatedFlag">Include Auto Created: </label></td>';
 			$html .= '<td>
 			<select class="form-control" name="autoCreatedFlag" id="autoCreatedFlag">
-			<option value="NO" '; if ($_SESSION["autoCreatedFlag"] == 'NO') $html .= ' selected '; $html .= ' >No</option>
-			<option value="YES" '; if ($_SESSION["autoCreatedFlag"] == 'YES') $html .= ' selected '; $html .= ' >Yes</option>
+			<option value="NO" '; if (($_SESSION["autoCreatedFlag"] ?? null) == 'NO') $html .= ' selected '; $html .= ' >No</option>
+			<option value="YES" '; if (($_SESSION["autoCreatedFlag"] ?? null) == 'YES') $html .= ' selected '; $html .= ' >Yes</option>
 			</select>
 			</td>';
 		}
@@ -238,7 +217,7 @@
 		}
 		$html .= '</tr>';
 		$html .= '<tr><td for="userFilterNumber"><label>Limit Result Count: </label></td>';
-		$html .= '<td><input type="number" class="form-control" size="10" onkeydown="limit(this);" onkeyup="limit(this);" name="userFilterNumber" id="userFilterNumber" min="0" max="999" step="1" value="'.$_SESSION["userFilterNumber"].'"></td>';
+		$html .= '<td><input type="number" class="form-control" size="10" onkeydown="limit(this);" onkeyup="limit(this);" name="userFilterNumber" id="userFilterNumber" min="0" max="999" step="1" value="'.($_SESSION["userFilterNumber"] ?? null).'"></td>';
 		$html .= '<td><label></label></td>';
 		$html .= '<td></td></tr>';
 		$html .= '</table></div><br>';
@@ -246,12 +225,12 @@
 	}
 	
 	// Display Supervisor Home Search Header
-	function getSupervisorHomeSearchHeader($mysqli, $userSessionInfo) {
+	function getSupervisorHomeSearchHeader(mysqli $mysqli, $userSessionInfo) {
 		$html = '<div class="headerstyle">';
 		$html .= '<table width="100%" class="borderless">';
 		$html .= '<tr><td><label for="userEventDate">Event Date: </label></td>';
 		$html .= '<td><div class="controls"><div class="input-group">
-			<input type="text" size="20" class="date-picker form-control" readonly="true" name="userEventDate" id="userEventDate" value="'.$_SESSION["userEventDate"].'">
+			<input type="text" size="20" class="date-picker form-control" readonly="true" name="userEventDate" id="userEventDate" value="'.($_SESSION["userEventDate"] ?? null).'">
 			<label for="userEventDate" class="input-group-addon btn"><span class="glyphicon glyphicon-calendar"></span>
 			</div></div></td>';
 		$html .= '<td><label for="userTournament">Tournament: </label></td>';
@@ -264,7 +243,7 @@
 					$result1 = $mysqli->query($query);	
 			    if ($result1) {				 
              		while($tournamentRow = $result1->fetch_array()) {
-             			$html .= '<option '; if ($_SESSION["userTournament"] == $tournamentRow['0']) $html .= ' selected ';
+             			$html .= '<option '; if (($_SESSION["userTournament"] ?? null) == $tournamentRow['0']) $html .= ' selected ';
 						$html .= ' value="'.$tournamentRow['0'].'">'.$tournamentRow['1'].'</option>';		
              		}
              	}
@@ -273,12 +252,12 @@
 		return $html;
 	}
 	
-	function getCoachHomeSearchHeader($mysqli, $userSessionInfo) {
+	function getCoachHomeSearchHeader(mysqli $mysqli, $userSessionInfo) {
 		$html = '<div class="headerstyle">';
 		$html .= '<table width="100%" class="borderless">';
 		$html .= '<tr><td><label for="userEventDate">Tournament: </label></td>';
 		$html .= '<td><div class="controls"><div class="input-group">
-			<input type="text" size="20" class="date-picker form-control" readonly="true" name="userEventDate" id="userEventDate" value="'.$_SESSION["userEventDate"].'">
+			<input type="text" size="20" class="date-picker form-control" readonly="true" name="userEventDate" id="userEventDate" value="'.($_SESSION["userEventDate"] ?? null).'">
 			<label for="userEventDate" class="input-group-addon btn"><span class="glyphicon glyphicon-calendar"></span>
 			</div></div></td>';
 		$html .= '<td><label for="userTournament">Tournament: </label></td>';
@@ -292,7 +271,7 @@
 					$result1 = $mysqli->query($query);	
 			    if ($result1) {				 
              		while($tournamentRow = $result1->fetch_array()) {
-             			$html .= '<option '; if ($_SESSION["userTournament"] == $tournamentRow['0']) $html .= ' selected ';
+             			$html .= '<option '; if (($_SESSION["userTournament"] ?? null) == $tournamentRow['0']) $html .= ' selected ';
 						$html .= ' value="'.$tournamentRow['0'].'">'.$tournamentRow['1'].'</option>';		
              		}
              	}
@@ -307,17 +286,17 @@
 		$html = '<div class="headerstyle">';
 		$html .= '<table width="100%" class="borderless">';
 		$html .= '<tr><td><label>Tournament: </label></td>';
-		$html .= '<td>'.$_SESSION["tournamentName"].'</td>';
+		$html .= '<td>'.($_SESSION["tournamentName"] ?? null).'</td>';
 		$html .= '<td><label>Location: </label></td>';
-		$html .= '<td>'.$_SESSION["tournamentLocation"].'</td></tr>';
+		$html .= '<td>'.($_SESSION["tournamentLocation"] ?? null).'</td></tr>';
 		$html .= '<tr><td><label>Division: </label></td>';
-		$html .= '<td>'.$_SESSION["tournamentDivision"].'</td>';
+		$html .= '<td>'.($_SESSION["tournamentDivision"] ?? null).'</td>';
 		$html .= '<td><label>Events Completed: </label></td>';
-		$html .= '<td>'.$_SESSION["tournamentEventsCompleted"].'</td></tr>';
+		$html .= '<td>'.($_SESSION["tournamentEventsCompleted"] ?? null).'</td></tr>';
 		$html .= '<tr><td><label>Date: </label></td>';
-		$html .= '<td>'.$_SESSION["tournamentDate"].'</td>';
+		$html .= '<td>'.($_SESSION["tournamentDate"] ?? null).'</td>';
 		$html .= '<td><label>Overall Points: </label></td>';
-		$html .= '<td>'.$_SESSION["pointsSystem"].'</td></tr>';
+		$html .= '<td>'.($_SESSION["pointsSystem"] ?? null).'</td></tr>';
 		$html .= '</table></div><br>';
 		return $html;
 	}
@@ -327,24 +306,24 @@
 		$html = '<div class="headerstyle">';
 		$html .= '<table width="100%" class="borderless">';
 		$html .= '<tr><td><label>Tournament: </label></td>';
-		$html .= '<td>'.$_SESSION["tournamentName"].'</td>';
+		$html .= '<td>'.($_SESSION["tournamentName"] ?? null).'</td>';
 		$html .= '<td><label>Event: </label></td>';
-		$html .= '<td>'.$_SESSION["eventName"].'</td></tr>';
+		$html .= '<td>'.($_SESSION["eventName"] ?? null).'</td></tr>';
 		$html .= '<tr><td><label>Division: </label></td>';
-		$html .= '<td>'.$_SESSION["tournamentDivision"].'</td>';
+		$html .= '<td>'.($_SESSION["tournamentDivision"] ?? null).'</td>';
 		$html .= '<td><label>Supervisor: </label></td>';
-		$html .= '<td>'.$_SESSION["eventSupervisor"].'</td></tr>';
+		$html .= '<td>'.($_SESSION["eventSupervisor"] ?? null).'</td></tr>';
 		$html .= '<tr><td><label>Date: </label></td>';
-		$html .= '<td>'.$_SESSION["tournamentDate"].'</td>';
+		$html .= '<td>'.($_SESSION["tournamentDate"] ?? null).'</td>';
 		$html .= '<td><label>Event Scoring Algorithm: </label></td>';
-		$html .= '<td>'.$_SESSION["scoreSystemText"].'</td></tr>';
+		$html .= '<td>'.($_SESSION["scoreSystemText"] ?? null).'</td></tr>';
 		$html .= '</table></div><br>';
 		return $html;	
 	}
 	
 	// Display Self Schedule Tournament Header
 	function getSSTournamentHeader() {
-		$selfSchedule = unserialize($_SESSION["selfSchedule"]); 
+		$selfSchedule = unserialize(($_SESSION["selfSchedule"] ?? null)); 
 		$html = '<div class="headerstyle">';
 		$html .= '<table width="100%" class="borderless">';
 		$html .= '<tr>';

@@ -1,26 +1,5 @@
 <?php
-/**
- * Tournament Score Center (TSC) - Tournament scoring web application.
- * Copyright (C) 2019  Preston Frazier
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this program.  If not, see http://www.gnu.org/licenses/.
- *    
- * @package: Tournament Score Center (TSC) - Tournament scoring web application.
- * @version: 1.19.1, 01.13.2019  
- * @author: Preston Frazier http://scorecenter.prestonsproductions.com/index.php 
- * @license: http://www.gnu.org/licenses/gpl-3.0.en.html GPLv3
- */
+
     
 		
 	session_start(); 
@@ -409,7 +388,7 @@
 		return false;
 	}
 
-	if ('SCHEDULE' == '<?php echo $_SESSION["selfSchedulScreen"]; ?>') {
+	if ('SCHEDULE' == '<?php echo ($_SESSION["selfSchedulScreen"] ?? null); ?>') {
 		setTimeout(refreshTimer, 7200000);
 		setInterval(refreshTimer, 5000);
 	}
@@ -429,7 +408,7 @@
   	<form action="controller.php" method="GET" id="selfScheduleSettingsForm">
      <div class="container">
 	     
-	     <?php $selfSchedule = unserialize($_SESSION["selfSchedule"]); 
+	     <?php $selfSchedule = unserialize(($_SESSION["selfSchedule"] ?? null)); 
 		     // Disable if at least one team has self scheduled
 			 $disable = '';
 			 if ($selfSchedule->getSelfScheduleOpenFlag() == 1) $disable = 'disabled';
@@ -446,11 +425,11 @@
 	        <li><h1 style="margin-bottom: 0px;">Self Schedule</h1></li>
 	        <li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</li>
 	        <?php if (isUserAccess(1)) { ?>
-	     	<li class="<?php if ($_SESSION["selfSchedulScreen"] == 'SETTINGS') echo 'active';?>"><a style="margin-top: 20px;" href="controller.php?command=selfScheduleNavigation&tab=SETTINGS&">Settings</a></li>
+	     	<li class="<?php if (($_SESSION["selfSchedulScreen"] ?? null) == 'SETTINGS') echo 'active';?>"><a style="margin-top: 20px;" href="controller.php?command=selfScheduleNavigation&tab=SETTINGS&">Settings</a></li>
 		 	<?php } ?>
-	     	<li class="<?php if ($_SESSION["selfSchedulScreen"] == 'SCHEDULE') echo 'active';?>"><a style="margin-top: 20px;" href="controller.php?command=selfScheduleNavigation&tab=SCHEDULE&">Schedule</a></li>
+	     	<li class="<?php if (($_SESSION["selfSchedulScreen"] ?? null) == 'SCHEDULE') echo 'active';?>"><a style="margin-top: 20px;" href="controller.php?command=selfScheduleNavigation&tab=SCHEDULE&">Schedule</a></li>
 	     	<?php if (getCurrentRole() == 'COACH') { ?>
-	     	<li class="<?php if ($_SESSION["selfSchedulScreen"] == 'MYSCHEDULE') echo 'active';?>"><a style="margin-top: 20px;" href="controller.php?command=selfScheduleNavigation&tab=MYSCHEDULE&">My Schedule</a></li>
+	     	<li class="<?php if (($_SESSION["selfSchedulScreen"] ?? null) == 'MYSCHEDULE') echo 'active';?>"><a style="margin-top: 20px;" href="controller.php?command=selfScheduleNavigation&tab=MYSCHEDULE&">My Schedule</a></li>
 	     	<?php } ?>
 	      
       </ul>
@@ -471,7 +450,7 @@
 	  ?>
 	  <br />
 	  <br />
-    <?php if ($_SESSION["selfSchedulScreen"] == 'SETTINGS') {?>
+    <?php if (($_SESSION["selfSchedulScreen"] ?? null) == 'SETTINGS') {?>
     <div id="settings">
 	    <h2>General Settings</h2>
 		<table width="100%" class="borderless">
@@ -527,11 +506,11 @@
 		
 		<table class="borderless"><tr>
 		<td><button type="button" class="btn btn-xs btn-primary" name="addPeriod" onclick="addTimePeriod()" <?php echo $disable; ?>>Add Period</button></td>
-		<td><label for="periodNumber">Period Number: </label></td><td><input type="number" class="form-control" name="periodNumber" id="periodNumber" value="<?php echo $_SESSION["periodNumber"]; ?>" <?php echo $disable; ?>></td>
+		<td><label for="periodNumber">Period Number: </label></td><td><input type="number" class="form-control" name="periodNumber" id="periodNumber" value="<?php echo ($_SESSION["periodNumber"] ?? null); ?>" <?php echo $disable; ?>></td>
 		<td><label for="periodStartTime">Period Start Time: </label></td>
 		<td>
 			<div class="input-group">
-			<input type="text" class="form-control timepicker_p_start_time" name="periodStartTime" id="periodStartTime"  onchange="validateDate(this)" value="<?php echo $_SESSION["periodStartTime"]; ?>" <?php echo $disable; ?>>
+			<input type="text" class="form-control timepicker_p_start_time" name="periodStartTime" id="periodStartTime"  onchange="validateDate(this)" value="<?php echo ($_SESSION["periodStartTime"] ?? null); ?>" <?php echo $disable; ?>>
 			<span class="input-group-addon timepicker_p_start_time"><i class="glyphicon glyphicon-time"></i></span>
 		<script type="text/javascript">$('#periodStartTime').timepicker({ showPeriodLabels: true, showPeriod: true,showLeadingZero: true,showOn: 'button', button: '.timepicker_p_start_time',defaultTime: '12:00'});</script>
 			</div>
@@ -539,12 +518,12 @@
 		<td><label for="periodEndTime">Period End Time: </label></td>
 		<td>
 			<div class="input-group">
-			<input type="text" class="form-control timepicker_p_end_time" name="periodEndTime" id="periodEndTime"  onchange="validateDate(this)" value="<?php echo $_SESSION["periodEndTime"]; ?>" <?php echo $disable; ?>>
+			<input type="text" class="form-control timepicker_p_end_time" name="periodEndTime" id="periodEndTime"  onchange="validateDate(this)" value="<?php echo ($_SESSION["periodEndTime"] ?? null); ?>" <?php echo $disable; ?>>
 			<span class="input-group-addon timepicker_p_end_time"><i class="glyphicon glyphicon-time"></i></span>
 			<script type="text/javascript">$('#periodEndTime').timepicker({ showPeriodLabels: true, showPeriod: true,showLeadingZero: true,showOn: 'button', button: '.timepicker_p_end_time',defaultTime: '12:00' });</script>
 			</div>
 		</td>
-		<td><label for="periodInterval">Interval Time After Period (Mins): </label></td><td><input type="number" class="form-control" name="periodInterval" id="periodInterval" value="<?php echo $_SESSION["periodInterval"]; ?>" <?php echo $disable; ?>></td>
+		<td><label for="periodInterval">Interval Time After Period (Mins): </label></td><td><input type="number" class="form-control" name="periodInterval" id="periodInterval" value="<?php echo ($_SESSION["periodInterval"] ?? null); ?>" <?php echo $disable; ?>></td>
 		</tr>
 		</table>
 		
@@ -560,7 +539,7 @@
 			 <button type="submit" class="btn btn-xs btn-primary" name="cancelScheduleSettings">Cancel</button>
 	</div>
 	
-	<?php } else if ($_SESSION["selfSchedulScreen"] == 'SCHEDULE') { ?>
+	<?php } else if (($_SESSION["selfSchedulScreen"] ?? null) == 'SCHEDULE') { ?>
 	<div id="overview">
 		<?php 
 			echo getMyTeams();
@@ -570,7 +549,7 @@
 	<br />	
  	<button type="submit" class="btn btn-xs btn-primary" name="cancelScheduleSettings">Cancel</button>
 
-	<?php } else if ($_SESSION["selfSchedulScreen"] == 'MYSCHEDULE') { ?>
+	<?php } else if (($_SESSION["selfSchedulScreen"] ?? null) == 'MYSCHEDULE') { ?>
 	<div id="mySchedule">
 		<?php
 			echo getMySchedule();
@@ -595,7 +574,7 @@
     <script src="js/bootstrap.min.js"></script>
     <div id="reloadDiv"></div>
     <?php 
-    	if ($_SESSION['selfScheduleSaveSuccess'] != null and $_SESSION['selfScheduleSaveSuccess'] == '1') { ?>
+    	if (($_SESSION['selfScheduleSaveSuccess'] ?? null) != null and ($_SESSION['selfScheduleSaveSuccess'] ?? null) == '1') { ?>
     	<script type="text/javascript">displaySuccess('<?php echo SUCCESS_SELF_SCHEDULE_SAVED; ?>');</script>
     <?php $_SESSION['selfScheduleSaveSuccess'] = null; } ?>
     

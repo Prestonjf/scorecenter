@@ -1,26 +1,5 @@
 <?php
-/**
- * Tournament Score Center (TSC) - Tournament scoring web application.
- * Copyright (C) 2019  Preston Frazier
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this program.  If not, see http://www.gnu.org/licenses/.
- *    
- * @package: Tournament Score Center (TSC) - Tournament scoring web application.
- * @version: 1.19.1, 01.13.2019  
- * @author: Preston Frazier http://scorecenter.prestonsproductions.com/index.php 
- * @license: http://www.gnu.org/licenses/gpl-3.0.en.html GPLv3
- */
+
     
 	
 session_start(); 
@@ -42,7 +21,7 @@ include_once(__DIR__ . '/../src/logon_check.php');
 	
 	// Edit or Readonly
 	$disable = '';
-	if ($_SESSION["disableRecord"] != null and $_SESSION["disableRecord"] == 1) {
+	if (($_SESSION["disableRecord"] ?? null) != null and ($_SESSION["disableRecord"] ?? null) == 1) {
 		//$disable = 'disabled';	
 	}
 	
@@ -120,15 +99,15 @@ include_once(__DIR__ . '/../src/logon_check.php');
 	<tr>
 	<td width="20%"><label for="teamName">Team Name:<span class="red">*</span></label></td>
 	<td width="30%">
-	<input type="text" size="40" class="form-control" name="teamName" id="teamName" <?php echo $disable; ?> value="<?php echo $_SESSION["teamName"];?>">
+	<input type="text" size="40" class="form-control" name="teamName" id="teamName" <?php echo $disable; ?> value="<?php echo ($_SESSION["teamName"] ?? null);?>">
 	</td>
 	<td><label for="teamDivision">Division:<span class="red">*</span></label></td>
 	<td>
 	<select class="form-control" name="teamDivision" id="teamDivision" <?php echo $disable; ?>>
 			<option value=""></option>
-			<option value="A" <?php if($_SESSION["teamDivision"] == 'A'){echo("selected");}?>>A</option>
-			<option value="B" <?php if($_SESSION["teamDivision"] == 'B'){echo("selected");}?>>B</option>
-			<option value="C" <?php if($_SESSION["teamDivision"] == 'C'){echo("selected");}?>>C</option>
+			<option value="A" <?php if(($_SESSION["teamDivision"] ?? null) == 'A'){echo("selected");}?>>A</option>
+			<option value="B" <?php if(($_SESSION["teamDivision"] ?? null) == 'B'){echo("selected");}?>>B</option>
+			<option value="C" <?php if(($_SESSION["teamDivision"] ?? null) == 'C'){echo("selected");}?>>C</option>
 	</select>
 	</td>
 	</tr>
@@ -139,10 +118,10 @@ include_once(__DIR__ . '/../src/logon_check.php');
 	<select class="form-control" name="teamState" id="teamState" <?php echo $disable; ?>>
 			<option value=""></option>
 			<?php
-			if ($_SESSION["stateCodeList"] != null) {	
-				$results = $_SESSION["stateCodeList"];
+			if (($_SESSION["stateCodeList"] ?? null) != null) {	
+				$results = ($_SESSION["stateCodeList"] ?? null);
 				foreach($results as $row) {	
-					echo '<option value="'.$row['REF_DATA_CODE'].'" '; if($_SESSION["teamState"] == $row['REF_DATA_CODE']){echo("selected");} echo '>'.$row['DISPLAY_TEXT'].'</option>';
+					echo '<option value="'.$row['REF_DATA_CODE'].'" '; if(($_SESSION["teamState"] ?? null) == $row['REF_DATA_CODE']){echo("selected");} echo '>'.$row['DISPLAY_TEXT'].'</option>';
 				}
 			}
 			?>
@@ -150,7 +129,7 @@ include_once(__DIR__ . '/../src/logon_check.php');
 	</td>
 	<td width="20%"><label for="teamCity">Team City: </label></td>
 	<td width="30%">
-	<input type="text" size="40" class="form-control" name="teamCity" id="teamCity" <?php echo $disable; ?> value="<?php echo $_SESSION["teamCity"];?>">
+	<input type="text" size="40" class="form-control" name="teamCity" id="teamCity" <?php echo $disable; ?> value="<?php echo ($_SESSION["teamCity"] ?? null);?>">
 	</td>
 	</tr>
 	
@@ -160,10 +139,10 @@ include_once(__DIR__ . '/../src/logon_check.php');
 	<select class="form-control" name="teamRegion" id="teamRegion" <?php echo $disable; ?>>
 			<option value=""></option>
 			<?php
-			if ($_SESSION["regionCodeList"] != null) {	
-				$results = $_SESSION["regionCodeList"];
+			if (($_SESSION["regionCodeList"] ?? null) != null) {	
+				$results = ($_SESSION["regionCodeList"] ?? null);
 				foreach($results as $row) {	
-					echo '<option value="'.$row['REF_DATA_CODE'].'" '; if($_SESSION["teamRegion"] == $row['REF_DATA_CODE']){echo("selected");} echo '>'.$row['DISPLAY_TEXT'].'</option>';
+					echo '<option value="'.$row['REF_DATA_CODE'].'" '; if(($_SESSION["teamRegion"] ?? null) == $row['REF_DATA_CODE']){echo("selected");} echo '>'.$row['DISPLAY_TEXT'].'</option>';
 				}
 			}
 			?>
@@ -176,11 +155,11 @@ include_once(__DIR__ . '/../src/logon_check.php');
 	<tr>
 	<td><label for="teamPhone">Team Phone Number: </label></td>
 	<td>
-	<input type="text" size="40" class="form-control" name="teamPhone" id="teamPhone" <?php echo $disable; ?> value="<?php echo $_SESSION["teamPhone"];?>">
+	<input type="text" size="40" class="form-control" name="teamPhone" id="teamPhone" <?php echo $disable; ?> value="<?php echo ($_SESSION["teamPhone"] ?? null);?>">
 	</td>
 	<td><label for="teamEmail">Team Email Address: </label></td>
 	<td>
-	<input type="text" size="40" class="form-control" name="teamEmail" id="teamEmail" <?php echo $disable; ?> value="<?php echo $_SESSION["teamEmail"];?>">
+	<input type="text" size="40" class="form-control" name="teamEmail" id="teamEmail" <?php echo $disable; ?> value="<?php echo ($_SESSION["teamEmail"] ?? null);?>">
 	</td>
 	</tr>
 
@@ -191,7 +170,7 @@ include_once(__DIR__ . '/../src/logon_check.php');
 	</tr>
 	<tr>
 		<td colspan="4">
-			<textarea class="form-control"  name="teamDescription" id="teamDescription" spellcheck="true" rows="5" cols="100" <?php echo $disable; ?>><?php echo $_SESSION["teamDescription"];?></textarea>
+			<textarea class="form-control"  name="teamDescription" id="teamDescription" spellcheck="true" rows="5" cols="100" <?php echo $disable; ?>><?php echo ($_SESSION["teamDescription"] ?? null);?></textarea>
 		</td>
 	</tr>
 	</table>
@@ -210,7 +189,7 @@ include_once(__DIR__ . '/../src/logon_check.php');
         <tbody id="coachTableBody">
          <?php
 	        
-			$coachList = $_SESSION["coachList"];
+			$coachList = ($_SESSION["coachList"] ?? null);
 			$coachCount = 0;
 			if ($coachList) {
 				foreach ($coachList as $coach) {
@@ -238,7 +217,7 @@ include_once(__DIR__ . '/../src/logon_check.php');
 	<hr>
 
 	<?php if ($disable != 'disabled') { ?>
-    	<button type="submit" class="btn btn-xs btn-danger" name="saveTeam" onclick="return validate();" value="<?php echo $_SESSION["teamId"];?>">Save</button>
+    	<button type="submit" class="btn btn-xs btn-danger" name="saveTeam" onclick="return validate();" value="<?php echo ($_SESSION["teamId"] ?? null);?>">Save</button>
     <?php } ?>
  	<button type="submit" class="btn btn-xs btn-primary" name="cancelTeam" value="0">Cancel</button>
 
@@ -256,10 +235,10 @@ include_once(__DIR__ . '/../src/logon_check.php');
     <script src="js/bootstrap.min.js"></script>
     
     <?php 
-    	if ($_SESSION['saveTeamError'] != null and $_SESSION['saveTeamError'] == '1') { ?>
+    	if (($_SESSION['saveTeamError'] ?? null) != null and ($_SESSION['saveTeamError'] ?? null) == '1') { ?>
     	<script type="text/javascript">displayError("<strong>Cannot Add Team:</strong> Team has already been added.");</script>
    	<?php $_SESSION['saveTeamError'] = null; } 
-   	 if ($_SESSION['duplicateCoachError'] != null and $_SESSION['duplicateCoachError'] == '1') { ?>
+   	 if (($_SESSION['duplicateCoachError'] ?? null) != null and ($_SESSION['duplicateCoachError'] ?? null) == '1') { ?>
     	<script type="text/javascript">displayError("<strong>Cannot Add Coach:</strong> Coach has already been added.");</script>
    	<?php $_SESSION['duplicateCoachError'] = null; } ?>
     

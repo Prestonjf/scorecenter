@@ -11,11 +11,20 @@
         }
     ],
     "require": {
-        "php": "^8.4",
+        "php": "^8.6",
         "guzzlehttp/guzzle": "8.9.1",
-        "phpoffice/phpspreadsheet": "5.14.0"
+        "phpoffice/phpspreadsheet": "5.14.0",
+        "setasign/fpdf": "1.9.0",
+        "phpmailer/phpmailer": "7.5.3"
     },
     "require-dev": {
-        "phpunit/phpunit": "13.5.7"
+        "phpunit/phpunit": "13.5.7",
+        "phpstan/phpstan": "2.4.1",
+        "friendsofphp/php-cs-fixer": "3.95.33"
+    },
+    "scripts": {
+        "lint": "phpstan analyse",
+        "cs:fix": "php-cs-fixer fix --config=.php-cs-fixer.dist.php",
+        "cs:check": "php-cs-fixer fix --config=.php-cs-fixer.dist.php --dry-run --diff"
     }
 }

@@ -1,26 +1,5 @@
 <?php
-/**
- * Tournament Score Center (TSC) - Tournament scoring web application.
- * Copyright (C) 2019  Preston Frazier
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this program.  If not, see http://www.gnu.org/licenses/.
- *    
- * @package: Tournament Score Center (TSC) - Tournament scoring web application.
- * @version: 1.19.1, 01.13.2019 
- * @author: Preston Frazier http://scorecenter.prestonsproductions.com/index.php 
- * @license: http://www.gnu.org/licenses/gpl-3.0.en.html GPLv3
- */
+
     
 		
 session_start(); 
@@ -104,7 +83,7 @@ session_start();
 	<br>
 	<br>
 	
-		<?php paginationHeader($_SESSION["eventsList"]); ?>
+		<?php paginationHeader(($_SESSION["eventsList"] ?? null)); ?>
         <table class="table table-hover">
         <thead>			
             <tr>
@@ -114,9 +93,9 @@ session_start();
         </thead>
         <tbody>
          <?php 
-         if ($_SESSION["eventsList"] != null) {
+         if (($_SESSION["eventsList"] ?? null) != null) {
          //echo $_SESSION["allTournaments"];
-			foreach ($_SESSION["eventsList"] as $index => $event) {
+			foreach (($_SESSION["eventsList"] ?? null) as $index => $event) {
       			paginationRow($index);
       			echo '<td>'; echo $event['1']; echo '</td>';
 				echo '<td>';
@@ -134,7 +113,7 @@ session_start();
         ?>
           </tbody>
           </table>
-          <?php paginationFooter($_SESSION["eventsList"]); ?>
+          <?php paginationFooter(($_SESSION["eventsList"] ?? null)); ?>
 		  
 		<button type="submit" class="btn btn-xs btn-primary" name="addNewEvent" value="0">Add Event</button>
 
@@ -150,13 +129,13 @@ session_start();
     <!-- Include all compiled plugins (below), or include individual files as needed -->
     <script src="js/bootstrap.min.js"></script>
     
-    <?php if ($_SESSION['savesuccessEvent'] != null and $_SESSION['savesuccessEvent'] == '1') { ?>
+    <?php if (($_SESSION['savesuccessEvent'] ?? null) != null and ($_SESSION['savesuccessEvent'] ?? null) == '1') { ?>
     	<script type="text/javascript">saveMessage('Event');</script>
    	<?php $_SESSION['savesuccessEvent'] = null; } ?>
-   	<?php if ($_SESSION['deleteEventSuccess'] != null and $_SESSION['deleteEventSuccess'] == '1') { ?>
+   	<?php if (($_SESSION['deleteEventSuccess'] ?? null) != null and ($_SESSION['deleteEventSuccess'] ?? null) == '1') { ?>
     	<script type="text/javascript">displaySuccess("<strong>Event Deleted:</strong> Event has been deleted.");</script>
    	<?php $_SESSION['deleteEventSuccess'] = null; } ?>  
-   	<?php if ($_SESSION['deleteEventError'] != null and $_SESSION['deleteEventError'] == '1') { ?>
+   	<?php if (($_SESSION['deleteEventError'] ?? null) != null and ($_SESSION['deleteEventError'] ?? null) == '1') { ?>
     	<script type="text/javascript">displayError("<strong>Cannot Delete Event:</strong> Event is linked to existing tournaments.");</script>
    	<?php $_SESSION['deleteEventError'] = null; } ?> 	
     

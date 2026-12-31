@@ -1,26 +1,5 @@
 <?php
-/**
- * Tournament Score Center (TSC) - Tournament scoring web application.
- * Copyright (C) 2019  Preston Frazier
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this program.  If not, see http://www.gnu.org/licenses/.
- *    
- * @package: Tournament Score Center (TSC) - Tournament scoring web application.
- * @version: 1.19.1, 01.13.2019 
- * @author: Preston Frazier http://scorecenter.prestonsproductions.com/index.php 
- * @license: http://www.gnu.org/licenses/gpl-3.0.en.html GPLv3
- */
+
     
 		
 	session_start(); 
@@ -91,7 +70,7 @@
 
 	 <?php
 	     echo getTournamentHeader();
-		 echo' <button type="submit" class="btn btn-xs btn-primary" name="printScore" value='.$_SESSION["tournamentId"].'>View Results</button>&nbsp;';
+		 echo' <button type="submit" class="btn btn-xs btn-primary" name="printScore" value='.($_SESSION["tournamentId"] ?? null).'>View Results</button>&nbsp;';
      ?>
      <br />
       <br />
@@ -112,14 +91,14 @@
         </thead>
         <tbody>
          <?php
-         if ($_SESSION["tournamentEventsQuery"] != null and $_SESSION["tournamentEventsQuery"] != '') {
+         if (($_SESSION["tournamentEventsQuery"] ?? null) != null and ($_SESSION["tournamentEventsQuery"] ?? null) != '') {
          //echo $_SESSION["allTournaments"];
-         	$result = $mysqli->query($_SESSION["tournamentEventsQuery"]);			
+         	$result = $mysqli->query(($_SESSION["tournamentEventsQuery"] ?? null));			
  			if ($result) {
       			while($row = $result->fetch_array()) {
       			echo '<tr>';
       			echo '<td>'; echo $row['1']; echo '</td>';
-				echo '<td>'; echo $_SESSION["tournamentDivision"]; echo '</td>';
+				echo '<td>'; echo ($_SESSION["tournamentDivision"] ?? null); echo '</td>';
 				echo '<td>'; if ($row['2'] == 0)echo 'No'; else echo 'Yes'; echo '</td>';
 				echo '<td>'; echo $row['4']."/".$row['5']; echo '</td>';
 				echo '<td>'; if ($row['6'] == '1') echo '<img src="img/check_green.png" alt="check_green" height="20" width="20">';

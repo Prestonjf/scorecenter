@@ -1,27 +1,4 @@
 <?php
-/**
- * Tournament Score Center (TSC) - Tournament scoring web application.
- * Copyright (C) 2019  Preston Frazier
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
-*
- * You should have received a copy of the GNU General Public License
- * along with this program.  If not, see http://www.gnu.org/licenses/.
- *
- * @package: Tournament Score Center (TSC) - Tournament scoring web application.
- * @version: 1.19.1, 01.13.2019
- * @author: Preston Frazier http://scorecenter.prestonsproductions.com/index.php
- * @license: http://www.gnu.org/licenses/gpl-3.0.en.html GPLv3
- */
-
 
 session_start();
 include_once(__DIR__ . '/../src/score_center_objects.php');
@@ -115,13 +92,13 @@ function deleteUserAccount() {
 	<table width="100%" class="borderless">
 	<tr>
 	<td width="20%"><label for="userFirstLastName">User Name: </label></td>
-	<td width="30%"><?php echo $_SESSION["userFirstLastName"]; ?></td>
+	<td width="30%"><?php echo ($_SESSION["userFirstLastName"] ?? null); ?></td>
 	<td width="20%"><label for="userName">Email: </label></td>
-	<td width="30%"><?php echo $_SESSION["userName"]; ?></td>
+	<td width="30%"><?php echo ($_SESSION["userName"] ?? null); ?></td>
 	</tr>
 	<tr>
 	<td><label for="phoneNumber">Phone Number: </label></td>
-	<td><?php echo $_SESSION["userPhoneNumber"]; ?></td>
+	<td><?php echo ($_SESSION["userPhoneNumber"] ?? null); ?></td>
 	<td></td>
 	<td></td>
 	</tr>
@@ -133,8 +110,8 @@ function deleteUserAccount() {
 	<td><label for="userActiveFlag">Active User: </label></td>
 	<td>
 			<select class="form-control" name="userActiveFlag" id="userActiveFlag">
-			<option value="0" <?php if ($_SESSION["userActiveFlag"] == 0) echo 'selected'; ?> >No</option>
-			<option value="1" <?php if ($_SESSION["userActiveFlag"] == 1) echo 'selected'; ?>>Yes</option>
+			<option value="0" <?php if (($_SESSION["userActiveFlag"] ?? null) == 0) echo 'selected'; ?> >No</option>
+			<option value="1" <?php if (($_SESSION["userActiveFlag"] ?? null) == 1) echo 'selected'; ?>>Yes</option>
 			</select>
 	</td>
 	</tr>
@@ -144,7 +121,7 @@ function deleteUserAccount() {
 
 	<table width="100%" class="borderless">
 		<?php
-		$roles = $_SESSION["userRoleCodes"];
+		$roles = ($_SESSION["userRoleCodes"] ?? null);
 		foreach ($roles as $role) {
 			echo '<tr><td>'.$role.'</td></tr>';
 		}
@@ -154,10 +131,10 @@ function deleteUserAccount() {
 	<td><label for="userRoleCode">User Role: </label></td>
 	<td>
 			<select class="form-control" name="userRoleCode" id="userRoleCode">
-			<option value="SUPERUSER" <?php if ($_SESSION["userRoleCode"] == 'SUPERUSER') echo 'selected'; ?> >Super User</option>
-			<option value="ADMIN" <?php if ($_SESSION["userRoleCode"] == 'ADMIN') echo 'selected'; ?> >Admin</option>
-			<option value="VERIFIER" <?php if ($_SESSION["userRoleCode"] == 'VERIFIER') echo 'selected'; ?>>Verifier</option>
-			<option value="SUPERVISOR" <?php if ($_SESSION["userRoleCode"] == 'SUPERVISOR') echo 'selected'; ?>>Supervisor</option>
+			<option value="SUPERUSER" <?php if (($_SESSION["userRoleCode"] ?? null) == 'SUPERUSER') echo 'selected'; ?> >Super User</option>
+			<option value="ADMIN" <?php if (($_SESSION["userRoleCode"] ?? null) == 'ADMIN') echo 'selected'; ?> >Admin</option>
+			<option value="VERIFIER" <?php if (($_SESSION["userRoleCode"] ?? null) == 'VERIFIER') echo 'selected'; ?>>Verifier</option>
+			<option value="SUPERVISOR" <?php if (($_SESSION["userRoleCode"] ?? null) == 'SUPERVISOR') echo 'selected'; ?>>Supervisor</option>
 			</select>
 	</td>
 
@@ -165,7 +142,7 @@ function deleteUserAccount() {
 
 	<hr>
 
-     <button type="submit" class="btn btn-xs btn-danger" name="saveUser" value="<?php echo $_SESSION["userId"];?>">Save</button>
+     <button type="submit" class="btn btn-xs btn-danger" name="saveUser" value="<?php echo ($_SESSION["userId"] ?? null);?>">Save</button>
      <input type="button" class="btn btn-xs btn-danger" name="resetUserPassword" onclick="resetPassword()" value="Reset Password"></button>
      <button type="button" class="btn btn-xs btn-danger" name="deleteUser" onclick="deleteUserAccount()"  value="0">Delete</button>
      <button type="submit" class="btn btn-xs btn-primary" name="cancelUser" value="0">Cancel</button>

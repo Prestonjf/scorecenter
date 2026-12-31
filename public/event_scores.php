@@ -1,26 +1,5 @@
 <?php
-/**
- * Tournament Score Center (TSC) - Tournament scoring web application.
- * Copyright (C) 2019  Preston Frazier
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this program.  If not, see http://www.gnu.org/licenses/.
- *    
- * @package: Tournament Score Center (TSC) - Tournament scoring web application.
- * @version: 1.19.1, 01.13.2019 
- * @author: Preston Frazier http://scorecenter.prestonsproductions.com/index.php 
- * @license: http://www.gnu.org/licenses/gpl-3.0.en.html GPLv3
- */
+
     
 	
 session_start(); 
@@ -44,7 +23,7 @@ include_once(__DIR__ . '/../src/global_functions.php');
 
 ?>
 <?php
-	 	$userSessionInfo = unserialize($_SESSION["userSessionInfo"]);
+	 	$userSessionInfo = unserialize(($_SESSION["userSessionInfo"] ?? null));
 		$userRole = $userSessionInfo->getRole();
 		$disable = '';
 		$disableVerfiy = '';
@@ -52,24 +31,24 @@ include_once(__DIR__ . '/../src/global_functions.php');
 		$submitted = '';
 		$verified = '';
 		     
-        if ($_SESSION["submittedFlag"] == '1') $submitted = 'checked';
-	 	if ($_SESSION["verifiedFlag"] == '1') $verified = 'checked';
+        if (($_SESSION["submittedFlag"] ?? null) == '1') $submitted = 'checked';
+	 	if (($_SESSION["verifiedFlag"] ?? null) == '1') $verified = 'checked';
 	 	
 	 	// Supervisor Security
 	 	if ($userRole == 'SUPERVISOR') $disableVerfiy = 'disabled';
-	 	if ($userRole == 'SUPERVISOR' and $_SESSION["submittedFlag"] == '1') $disable = 'disabled';
+	 	if ($userRole == 'SUPERVISOR' and ($_SESSION["submittedFlag"] ?? null) == '1') $disable = 'disabled';
 	 	
 	 	// Verifier Security 
-	 	if ($userRole == 'VERIFIER' and $_SESSION["verifiedFlag"] == '1') {
+	 	if ($userRole == 'VERIFIER' and ($_SESSION["verifiedFlag"] ?? null) == '1') {
 		 	$disable = 'disabled';
 		 	$disableVerfiy = 'disabled'; 
 		}
 		
 		// Global Score Lock
-		if ($_SESSION["lockScoresFlag"] == 1) {$disable = 'disabled'; $disableVerfiy = 'disabled'; }
+		if (($_SESSION["lockScoresFlag"] ?? null) == 1) {$disable = 'disabled'; $disableVerfiy = 'disabled'; }
 		
 		// Disable Tier Depending on Algorithm		
-		if ($_SESSION["scoreSystemText"] == 'High Raw Score' or $_SESSION["scoreSystemText"] == 'Low Raw Score' or $disable == 'disabled') {
+		if (($_SESSION["scoreSystemText"] ?? null) == 'High Raw Score' or ($_SESSION["scoreSystemText"] ?? null) == 'Low Raw Score' or $disable == 'disabled') {
 			$disableTier = 'disabled';		
 		}
 		
@@ -89,7 +68,7 @@ include_once(__DIR__ . '/../src/global_functions.php');
 	}
 	
 	function limitNumber(element) {
-		var max = <?php echo $_SESSION["tournamentHighestScore"];?>;
+		var max = <?php echo ($_SESSION["tournamentHighestScore"] ?? null);?>;
 		if (isNaN(element.value)) element.value = '';
 		if (element.value > max || element.value < 1) element.value = '';
 	}
@@ -105,13 +84,13 @@ include_once(__DIR__ . '/../src/global_functions.php');
 	
 	function updatePointsEarned(section, id, type, status) {
 		var element = document.getElementById(section+id);
-		var max = <?php echo $_SESSION["tournamentHighestScore"];?>;
-		if (section == 'teamAScore') max = <?php echo $_SESSION["highestScoreAlt"];?>;
-		var maxA = <?php echo $_SESSION["highestScoreAlt"];?>;
-		var lowHighFlag = <?php echo $_SESSION["highLowWinFlag"];?>;
+		var max = <?php echo ($_SESSION["tournamentHighestScore"] ?? null);?>;
+		if (section == 'teamAScore') max = <?php echo ($_SESSION["highestScoreAlt"] ?? null);?>;
+		var maxA = <?php echo ($_SESSION["highestScoreAlt"] ?? null);?>;
+		var lowHighFlag = <?php echo ($_SESSION["highLowWinFlag"] ?? null);?>;
 		
-		var npPoints = <?php echo $_SESSION["pointsForNP"];?>;
-		var dqPoints = <?php echo $_SESSION["pointsForDQ"];?>;
+		var npPoints = <?php echo ($_SESSION["pointsForNP"] ?? null);?>;
+		var dqPoints = <?php echo ($_SESSION["pointsForDQ"] ?? null);?>;
 		var pxPoints = 0;
 		var extraPoints = 0;
 		if (document.getElementById(status+id) != null && document.getElementById(status+id).value == 'N') extraPoints += npPoints;
@@ -246,9 +225,9 @@ include_once(__DIR__ . '/../src/global_functions.php');
 		var error4 = false; // Submitted Check box must be checked before verified check box
 		var error5 = false; // Cannot save rank of 0 with 'P' Status 
 		
-		var max = <?php echo $_SESSION["tournamentHighestScore"];?>;
+		var max = <?php echo ($_SESSION["tournamentHighestScore"] ?? null);?>;
 		var count = 0;
-		var maxScore = <?php echo $_SESSION["tournamentHighestScore"];?>;
+		var maxScore = <?php echo ($_SESSION["tournamentHighestScore"] ?? null);?>;
 		var scoreArr = [];
 		var exists = false;
 		var userRole = '<?php echo $userRole; ?>';
@@ -339,9 +318,9 @@ include_once(__DIR__ . '/../src/global_functions.php');
 		var error4 = false; // Submitted Check box must be checked before verified check box
 		var error5 = false; // Cannot save rank of 0 with 'P' Status 
 		
-		var max = <?php echo $_SESSION["highestScoreAlt"];?>;
+		var max = <?php echo ($_SESSION["highestScoreAlt"] ?? null);?>;
 		var count = 0;
-		var maxScore = <?php echo $_SESSION["highestScoreAlt"];?>;
+		var maxScore = <?php echo ($_SESSION["highestScoreAlt"] ?? null);?>;
 		var scoreArr = [];
 		var exists = false;
 		var userRole = '<?php echo $userRole; ?>';
@@ -644,7 +623,7 @@ include_once(__DIR__ . '/../src/global_functions.php');
       
        <?php 
        $pointsLabel = 'Last Place Points';
-       if ($_SESSION["pointsSystem"]=='High Score Wins' )  $pointsLabel = 'First Place Points'; ?>
+       if (($_SESSION["pointsSystem"] ?? null)=='High Score Wins' )  $pointsLabel = 'First Place Points'; ?>
         
      <h1>Enter Event Scores</h1>
 
@@ -672,7 +651,7 @@ include_once(__DIR__ . '/../src/global_functions.php');
      <td><b><u>Tier</u></b> Enter the Tier or Rank Group if applicable for each team. Drop down may be disabled if this does not apply to your event.<br /><br /></td>
      </tr>
           <tr><td valign="top">4.</td>
-     <td><b><u>Calculate</u></b> Click the Calculate Ranks button at the bottom of the screen to allow the system to automatically calculate event ranks. (Calculation algorithm for this event is: <?php echo $_SESSION["scoreSystemText"]; ?> wins.) <br /><br /></td>
+     <td><b><u>Calculate</u></b> Click the Calculate Ranks button at the bottom of the screen to allow the system to automatically calculate event ranks. (Calculation algorithm for this event is: <?php echo ($_SESSION["scoreSystemText"] ?? null); ?> wins.) <br /><br /></td>
      </tr>
           <tr><td valign="top">5.</td>
      <td><b><u>Ties</u></b> Once the Status, Raw Score, and Tier (if applicable) have been entered, the Raw Score field may change color. This means the team is tied with another team. Each tie will have a unique color. All ties must be broken. You may click the table headers to sort each column. This will assist in grouping and identified ties. Use the tie break rank column to set the order in which the tie was won. Once all ties have been broken, click the Calculate Ranks button to update the ranks.<br /><br /></td>
@@ -685,10 +664,10 @@ include_once(__DIR__ . '/../src/global_functions.php');
      </tr>
           <tr><td valign="top">8.</td>
      <td><b><u>Points Earned</u></b> 
-	    <?php if ($_SESSION["pointsSystem"] == 'High Score Wins') {?>
-	     Points earned will be calculated automatically and used for the overall tournament rankings. Tournament Winner: <?php echo $_SESSION["pointsSystem"]; ?>. Primary participating teams (P) will earn (<?php echo $_SESSION["tournamentHighestScore"]+1; ?> - Rank) points. Teams with a status of (PX) will earn 1 point. Teams with a status of (NP) will earn (1 + <?php echo $_SESSION["pointsForNP"]; ?>) points. Teams with a status of (DQ) will earn (1 + <?php echo $_SESSION["pointsForDQ"]; ?>) points. Alternate Teams will be scored the same way except participating teams (P) will earn (<?php echo $_SESSION["highestScoreAlt"]+1; ?> - Rank) points.
+	    <?php if (($_SESSION["pointsSystem"] ?? null) == 'High Score Wins') {?>
+	     Points earned will be calculated automatically and used for the overall tournament rankings. Tournament Winner: <?php echo ($_SESSION["pointsSystem"] ?? null); ?>. Primary participating teams (P) will earn (<?php echo ($_SESSION["tournamentHighestScore"] ?? null)+1; ?> - Rank) points. Teams with a status of (PX) will earn 1 point. Teams with a status of (NP) will earn (1 + <?php echo ($_SESSION["pointsForNP"] ?? null); ?>) points. Teams with a status of (DQ) will earn (1 + <?php echo ($_SESSION["pointsForDQ"] ?? null); ?>) points. Alternate Teams will be scored the same way except participating teams (P) will earn (<?php echo ($_SESSION["highestScoreAlt"] ?? null)+1; ?> - Rank) points.
      <?php } else { ?>
-     Points earned will be calculated automatically and used for the overall tournament rankings. Tournament Winner: <?php echo $_SESSION["pointsSystem"]; ?>. Participating teams (P) will earn points corresponding to their rank. Teams with a status of (PX) will earn last place points. Teams with a status of (NP) will earn (last place + <?php echo $_SESSION["pointsForNP"]; ?>) points. Teams with a status of (DQ) will earn (last place + <?php echo $_SESSION["pointsForDQ"]; ?>) points. Primary Teams' last place points is <?php echo $_SESSION["tournamentHighestScore"]; ?>. Alternate Teams' last place is <?php echo $_SESSION["highestScoreAlt"]; ?>.
+     Points earned will be calculated automatically and used for the overall tournament rankings. Tournament Winner: <?php echo ($_SESSION["pointsSystem"] ?? null); ?>. Participating teams (P) will earn points corresponding to their rank. Teams with a status of (PX) will earn last place points. Teams with a status of (NP) will earn (last place + <?php echo ($_SESSION["pointsForNP"] ?? null); ?>) points. Teams with a status of (DQ) will earn (last place + <?php echo ($_SESSION["pointsForDQ"] ?? null); ?>) points. Primary Teams' last place points is <?php echo ($_SESSION["tournamentHighestScore"] ?? null); ?>. Alternate Teams' last place is <?php echo ($_SESSION["highestScoreAlt"] ?? null); ?>.
      <?php } ?>
      <br /><br /></td>
      </tr>
@@ -709,7 +688,7 @@ include_once(__DIR__ . '/../src/global_functions.php');
 	 <td align="right">Status Key: <b>P</b> = Participated, <b>PX</b> = Participated (Unable to Score), <b>NP</b> = No Participation, <b>DQ</b> = Disqualified</td>
 	 </tr></table><br />
 
-		<?php if ($_SESSION["teamEventScoreList"] != null) {?>		
+		<?php if (($_SESSION["teamEventScoreList"] ?? null) != null) {?>		
 		<fieldset class="utility-border"><legend class="utility-border">Primary Teams</legend>
 		<?php } ?>
         <table class="table table-hover tablesorter" id="primaryTeamTable">
@@ -731,10 +710,10 @@ include_once(__DIR__ . '/../src/global_functions.php');
         </thead>
         <tbody>
          <?php
-         if ($_SESSION["teamEventScoreList"] != null and $_SESSION["teamEventScoreList"] != '') {			
- 			if ($_SESSION["teamEventScoreList"] ) {
+         if (($_SESSION["teamEventScoreList"] ?? null) != null and ($_SESSION["teamEventScoreList"] ?? null) != '') {			
+ 			if (($_SESSION["teamEventScoreList"] ?? null) ) {
  				$teamCount = 0;
-      			foreach ($_SESSION["teamEventScoreList"] as $scoreRecord) {
+      			foreach (($_SESSION["teamEventScoreList"] ?? null) as $scoreRecord) {
       				echo '<tr>';
       				echo '<td>'; echo $scoreRecord['1']; echo '</td>';
 					echo '<td>'; echo $scoreRecord['0']; echo '</td>';
@@ -780,10 +759,10 @@ include_once(__DIR__ . '/../src/global_functions.php');
           </tbody>
           </table>
 		  
-		<?php if ($_SESSION["teamEventScoreList"] != null) {?>
+		<?php if (($_SESSION["teamEventScoreList"] ?? null) != null) {?>
 		</fieldset>
 		<?php } ?>
-		<?php if ($_SESSION["teamAlternateEventScoreList"] != null) {?>
+		<?php if (($_SESSION["teamAlternateEventScoreList"] ?? null) != null) {?>
 		<fieldset class="utility-border"><legend class="utility-border">Alternate Teams</legend>
 		<table class="table table-hover tablesorter" id="alternateTeamTable">
         <thead>
@@ -803,10 +782,10 @@ include_once(__DIR__ . '/../src/global_functions.php');
         </thead>
         <tbody>
          <?php
-         if ($_SESSION["teamAlternateEventScoreList"] != null and $_SESSION["teamAlternateEventScoreList"] != '') {			
- 			if ($_SESSION["teamAlternateEventScoreList"] ) {
+         if (($_SESSION["teamAlternateEventScoreList"] ?? null) != null and ($_SESSION["teamAlternateEventScoreList"] ?? null) != '') {			
+ 			if (($_SESSION["teamAlternateEventScoreList"] ?? null) ) {
  				$teamCount = 0;
-      			foreach ($_SESSION["teamAlternateEventScoreList"] as $scoreRecord) {
+      			foreach (($_SESSION["teamAlternateEventScoreList"] ?? null) as $scoreRecord) {
       				echo '<tr>';
       				echo '<td>'; echo $scoreRecord['1']; echo '</td>';
 					echo '<td>'; echo $scoreRecord['0']; echo '</td>';
@@ -853,16 +832,16 @@ include_once(__DIR__ . '/../src/global_functions.php');
 		  </fieldset>
 		<?php } ?>
           <label for="eventComments">Supervisor's Comments</label><br />
-          <textarea class="form-control"  name="eventComments" id="eventComments" spellcheck="true" rows="5" cols="100" <?php echo $disable; ?>><?php echo $_SESSION["eventComments"];?></textarea>
+          <textarea class="form-control"  name="eventComments" id="eventComments" spellcheck="true" rows="5" cols="100" <?php echo $disable; ?>><?php echo ($_SESSION["eventComments"] ?? null);?></textarea>
           <br /> 
 	 <label for="submittedFlag">Submitted</label> &nbsp;&nbsp;<input type="checkbox" id="submittedFlag" name="submittedFlag" <?php echo $disable.' '.$submitted; ?>  value="1">&nbsp;&nbsp;&nbsp;&nbsp;
 	 <label for="verifiedFlag">Verified</label> &nbsp;&nbsp;<input type="checkbox" id="verifiedFlag" name="verifiedFlag" <?php echo $disableVerfiy.' '.$verified; ?> value="1">&nbsp;&nbsp;&nbsp;&nbsp;
-	 <?php if ($_SESSION["lockScoresFlag"] == '1')  echo '<td>(LOCKED)</td>'; ?>
+	 <?php if (($_SESSION["lockScoresFlag"] ?? null) == '1')  echo '<td>(LOCKED)</td>'; ?>
 	 <br /><br />
         <?php if ($disable != 'disabled')   { ?>
-        		<button type="submit" class="btn btn-xs btn-danger" name="applyEventScores" id="applyEventScores" onclick="return validate()" value=<?php echo '"'.$_SESSION["tournEventId"].'"'; ?>>Apply</button>
-		<button type="submit" class="btn btn-xs btn-danger" name="saveEventScores" id="saveEventScores" onclick="return validate()" value=<?php echo '"'.$_SESSION["tournEventId"].'"'; ?>>Save</button>
-		<button type="button" class="btn btn-xs btn-warning" id="calculateEventScores" name="calculateEventScores" onclick="calculateScorez('<?php echo addslashes($_SESSION["eventName"]); ?>','<?php echo $_SESSION["tournamentDivision"]; ?>','<?php echo $_SESSION["scoreSystemCode"]; ?>');" >Calculate Ranks</button>
+        		<button type="submit" class="btn btn-xs btn-danger" name="applyEventScores" id="applyEventScores" onclick="return validate()" value=<?php echo '"'.($_SESSION["tournEventId"] ?? null).'"'; ?>>Apply</button>
+		<button type="submit" class="btn btn-xs btn-danger" name="saveEventScores" id="saveEventScores" onclick="return validate()" value=<?php echo '"'.($_SESSION["tournEventId"] ?? null).'"'; ?>>Save</button>
+		<button type="button" class="btn btn-xs btn-warning" id="calculateEventScores" name="calculateEventScores" onclick="calculateScorez('<?php echo addslashes(($_SESSION["eventName"] ?? null)); ?>','<?php echo ($_SESSION["tournamentDivision"] ?? null); ?>','<?php echo ($_SESSION["scoreSystemCode"] ?? null); ?>');" >Calculate Ranks</button>
 		<button type="button" class="btn btn-xs btn-warning" id="clearScores" name="clearScores" onclick="resetScores();" >Clear Scores</button>
 		<button type="submit" class="btn btn-xs btn-primary" name="cancelEventScores" onclick="return confirmCancel()">Cancel</button>
 		<?php } else { ?>

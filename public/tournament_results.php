@@ -1,26 +1,5 @@
 <?php
-/**
- * Tournament Score Center (TSC) - Tournament scoring web application.
- * Copyright (C) 2019  Preston Frazier
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this program.  If not, see http://www.gnu.org/licenses/.
- *    
- * @package: Tournament Score Center (TSC) - Tournament scoring web application.
- * @version: 1.19.1, 01.13.2019  
- * @author: Preston Frazier http://scorecenter.prestonsproductions.com/index.php 
- * @license: http://www.gnu.org/licenses/gpl-3.0.en.html GPLv3
- */
+
     
 		
 	session_start(); 
@@ -150,16 +129,17 @@
      
      <h1>Tournament Results</h1>
      <?php
+	     $tournamentId = (int) ($_SESSION['tournamentId'] ?? 0);
 	     echo getTournamentHeader();
 	  ?>   
-	 	<button type="submit" class="btn btn-xs btn-primary" name="exportResultsCSV" value='.$row['0'].'>Export Results .csv</button>
-	 	<button type="submit" class="btn btn-xs btn-primary" name="exportResultsEXCEL" value='.$row['0'].'>Export Results .xlsx</button>
+	 	<button type="submit" class="btn btn-xs btn-primary" name="exportResultsCSV" value="<?php echo $tournamentId; ?>">Export Results .csv</button>
+	 	<button type="submit" class="btn btn-xs btn-primary" name="exportResultsEXCEL" value="<?php echo $tournamentId; ?>">Export Results .xlsx</button>
 	 	<!-- <input type="button" class="btn btn-xs btn-success" name="printResults" onclick="print();" value='Print'/> -->
 	 	&nbsp;&nbsp;&nbsp; | &nbsp;&nbsp;&nbsp;
-		<?php echo '<button type="submit" class="btn btn-xs btn-primary" name="viewSlideShow" value="'.$row['0'].'" >View Slideshow</button>'; ?>
-		<?php echo '<button type="submit" class="btn btn-xs btn-primary" name="exportSlideShowPDF" value="'.$row['0'].'" >Export Slideshow .pdf</button>'; ?>
+		<button type="submit" class="btn btn-xs btn-primary" name="viewSlideShow" value="<?php echo $tournamentId; ?>">View Slideshow</button>
+		<button type="submit" class="btn btn-xs btn-primary" name="exportSlideShowPDF" value="<?php echo $tournamentId; ?>">Export Slideshow .pdf</button>
 		&nbsp;&nbsp;&nbsp; | &nbsp;&nbsp;&nbsp;
-		<?php echo '<button type="submit" class="btn btn-xs btn-primary" name="generateReports" value='.$row['0'].'>Generate Reports</button>'; ?>
+		<button type="submit" class="btn btn-xs btn-primary" name="generateReports" value="<?php echo $tournamentId; ?>">Generate Reports</button>
 		<br><br>
 
 	<div id="resultsGrid">
@@ -170,11 +150,11 @@
         <table id="primaryResultsGrid" class="table table-bordered table-hover tablesorter" style="table-layout:fixed;">
         <thead>
             <tr>
-				<th <?php echo 'width="5%" style="background-color: #'.$_SESSION["primaryColumnColor"].';border-bottom: 1px solid #000000;"'; ?> class="rotate"><div><span class="sortableTH">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;#</span></div></th>
-				<th <?php echo 'style="background-color: #'.$_SESSION["secondaryRowColor"].';border-bottom: 1px solid #000000;"'; ?> width="20%"><div><span class="sortableTH"><?php echo $_SESSION["tournamentName"]; ?><br /><?php echo 'Division: '.$_SESSION["tournamentDivision"]; ?><br /><?php echo 'Date: '.$_SESSION["tournamentDate"]; ?></span></div></th>
+				<th <?php echo 'width="5%" style="background-color: #'.($_SESSION["primaryColumnColor"] ?? null).';border-bottom: 1px solid #000000;"'; ?> class="rotate"><div><span class="sortableTH">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;#</span></div></th>
+				<th <?php echo 'style="background-color: #'.($_SESSION["secondaryRowColor"] ?? null).';border-bottom: 1px solid #000000;"'; ?> width="20%"><div><span class="sortableTH"><?php echo ($_SESSION["tournamentName"] ?? null); ?><br /><?php echo 'Division: '.($_SESSION["tournamentDivision"] ?? null); ?><br /><?php echo 'Date: '.($_SESSION["tournamentDate"] ?? null); ?></span></div></th>
 				<?php
-				$tournamentResultsHeader = $_SESSION['tournamentResultsHeader'];
-				$resultHeaderObj = unserialize($_SESSION['resultHeaderObj']);
+				$tournamentResultsHeader = ($_SESSION['tournamentResultsHeader'] ?? null);
+				$resultHeaderObj = unserialize(($_SESSION['resultHeaderObj'] ?? null));
 				$headerCount = 0;
 				if ($tournamentResultsHeader != null) {
 					foreach ($tournamentResultsHeader as $resultHeader) {
@@ -183,8 +163,8 @@
 						$colWidth = 75 / $colWidth;
 						
 						echo '<th width="'.$colWidth.'%" style="padding-left: none; border-bottom: 1px solid #000000;'; 
-						if ($rowCount % 2 == 0) echo ' background-color: #'.$_SESSION["primaryColumnColor"].';';
-						else echo ' background-color: #'.$_SESSION["secondaryRowColor"].';';
+						if ($rowCount % 2 == 0) echo ' background-color: #'.($_SESSION["primaryColumnColor"] ?? null).';';
+						else echo ' background-color: #'.($_SESSION["secondaryRowColor"] ?? null).';';
 						echo '" class="rotate"><div><span class="sortableTH">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;';
 						if ($headerObj->completedFlag == 1) echo '<img src="img/check_green.png" alt="check_green" height="20" width="20" class="unrotate">';
 						else echo '<img src="img/check_red.png" alt="check_red" height="20" width="20" class="unrotate">';									
@@ -194,38 +174,38 @@
 					}
 				}
 				?>
-                <th width="<?php echo $colWidth;?>%" style="border-bottom: 1px solid #000000; <?php if ($rowCount % 2 == 0) echo ' background-color: #'.$_SESSION["primaryColumnColor"].'; '; else echo ' background-color: #'.$_SESSION["secondaryRowColor"].';';?>" class="rotate"><div><span class="sortableTH">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Total Score</span></div></th>
+                <th width="<?php echo $colWidth;?>%" style="border-bottom: 1px solid #000000; <?php if ($rowCount % 2 == 0) echo ' background-color: #'.($_SESSION["primaryColumnColor"] ?? null).'; '; else echo ' background-color: #'.($_SESSION["secondaryRowColor"] ?? null).';';?>" class="rotate"><div><span class="sortableTH">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Total Score</span></div></th>
 				<?php $rowCount++; ?>
-			   <th width="<?php echo $colWidth;?>%" style="border-bottom: 1px solid #000000; <?php if ($rowCount % 2 == 0) echo ' background-color: #'.$_SESSION["primaryColumnColor"].'; '; else echo ' background-color: #'.$_SESSION["secondaryRowColor"].';';?>" class="rotate"><div><span class="sortableTH">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Final Rank</span></div></th>
+			   <th width="<?php echo $colWidth;?>%" style="border-bottom: 1px solid #000000; <?php if ($rowCount % 2 == 0) echo ' background-color: #'.($_SESSION["primaryColumnColor"] ?? null).'; '; else echo ' background-color: #'.($_SESSION["secondaryRowColor"] ?? null).';';?>" class="rotate"><div><span class="sortableTH">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Final Rank</span></div></th>
             </tr>
         </thead>
         <tbody>
          <?php 
 		 $rowCount = 0;
 		 
-		 $tournamentResults = $_SESSION['tournamentResults'];
+		 $tournamentResults = ($_SESSION['tournamentResults'] ?? null);
          if ($tournamentResults != null) {
 			 foreach ($tournamentResults as $resultRow) {
 				$colCount = 0;
       			echo '<tr>'; //style="border-right: 1px solid #000000;
 				echo '<td width="5%" '; 
-					if ($rowCount % 2 == 0 && $colCount % 2 == 0) echo 'style="background-color: #'.$_SESSION["secondaryColumnColor"].';"'; 
-					else if ($rowCount % 2 != 0 && $colCount % 2 == 0) echo 'style="background-color: #'.$_SESSION["primaryColumnColor"].';"'; 
-					else if ($rowCount % 2 == 0 && $colCount % 2 != 0) echo 'style="background-color: #'.$_SESSION["primaryRowColor"].';"';	
-					else echo 'style="background-color: #'.$_SESSION["secondaryRowColor"].';"';
+					if ($rowCount % 2 == 0 && $colCount % 2 == 0) echo 'style="background-color: #'.($_SESSION["secondaryColumnColor"] ?? null).';"'; 
+					else if ($rowCount % 2 != 0 && $colCount % 2 == 0) echo 'style="background-color: #'.($_SESSION["primaryColumnColor"] ?? null).';"'; 
+					else if ($rowCount % 2 == 0 && $colCount % 2 != 0) echo 'style="background-color: #'.($_SESSION["primaryRowColor"] ?? null).';"';	
+					else echo 'style="background-color: #'.($_SESSION["secondaryRowColor"] ?? null).';"';
 				echo '><b>'.$resultRow['1'].'</b></td>';
 				$colCount++;
-				echo '<td style="white-space: nowrap; overflow: hidden;  border-right: 1px solid #000000;'; if ($rowCount % 2 == 0) echo ' background-color: #'.$_SESSION["primaryRowColor"]; else echo ' background-color: #'.$_SESSION["secondaryRowColor"]; echo '"><b>
+				echo '<td style="white-space: nowrap; overflow: hidden;  border-right: 1px solid #000000;'; if ($rowCount % 2 == 0) echo ' background-color: #'.($_SESSION["primaryRowColor"] ?? null); else echo ' background-color: #'.($_SESSION["secondaryRowColor"] ?? null); echo '"><b>
 				<div data-toggle="tooltip" title="'.$resultRow['2'].'">'.$resultRow['2'].'</div></b></td>';
 				$i = 3;
 				$colCount++;
 				while ($i < sizeof($resultRow)-1) {
 					echo '<td width="'.$colWidth.'%" style="'; 
 						if ($i == (sizeof($resultRow)-4)) echo 'border-right: 1px solid #000000; ';
-						if ($rowCount % 2 == 0 && $colCount % 2 == 0) echo 'background-color: #'.$_SESSION["secondaryColumnColor"].';'; 
-						else if ($rowCount % 2 != 0 && $colCount % 2 == 0) echo 'background-color: #'.$_SESSION["primaryColumnColor"].';';	
-						else if ($rowCount % 2 == 0 && $colCount % 2 != 0) echo 'background-color: #'.$_SESSION["primaryRowColor"].';';
-						else echo 'background-color: #'.$_SESSION["secondaryRowColor"].';';
+						if ($rowCount % 2 == 0 && $colCount % 2 == 0) echo 'background-color: #'.($_SESSION["secondaryColumnColor"] ?? null).';'; 
+						else if ($rowCount % 2 != 0 && $colCount % 2 == 0) echo 'background-color: #'.($_SESSION["primaryColumnColor"] ?? null).';';	
+						else if ($rowCount % 2 == 0 && $colCount % 2 != 0) echo 'background-color: #'.($_SESSION["primaryRowColor"] ?? null).';';
+						else echo 'background-color: #'.($_SESSION["secondaryRowColor"] ?? null).';';
 					echo '">'.$resultRow[$i].'</td>';
 					$i++;
 					$colCount++;
@@ -240,18 +220,18 @@
           </table>
 		  <?php
 
-		  if ($_SESSION['tournamentAlternateResults'] != null) {
+		  if (($_SESSION['tournamentAlternateResults'] ?? null) != null) {
 				$rowCount = 2; // Color Counts
 				$colWidth = 1;
-		  $tournamentAlternateResults = $_SESSION['tournamentAlternateResults'];
+		  $tournamentAlternateResults = ($_SESSION['tournamentAlternateResults'] ?? null);
           if ($tournamentAlternateResults != null) {
 			 echo '<table id="alternateResultsGrid" class="table table-bordered table-hover tablesorter" style="table-layout:fixed;">';
 			 echo '<thead><tr>';
-			 echo '<th width="5%" style="background-color: #'.$_SESSION["primaryColumnColor"].';border-bottom: 1px solid #000000;" class="rotate"><div><span class="sortableTH">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;#</span></div></th>';
-			 echo '<th style="background-color: #'.$_SESSION["secondaryRowColor"].';border-bottom: 1px solid #000000;" width="20%"><div><span class="sortableTH">'. $_SESSION["tournamentName"] . ' (Alternate)<br />Division: '.$_SESSION["tournamentDivision"].'<br /> Date: '.$_SESSION["tournamentDate"] .'</span></div></th> ';
+			 echo '<th width="5%" style="background-color: #'.($_SESSION["primaryColumnColor"] ?? null).';border-bottom: 1px solid #000000;" class="rotate"><div><span class="sortableTH">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;#</span></div></th>';
+			 echo '<th style="background-color: #'.($_SESSION["secondaryRowColor"] ?? null).';border-bottom: 1px solid #000000;" width="20%"><div><span class="sortableTH">'. ($_SESSION["tournamentName"] ?? null) . ' (Alternate)<br />Division: '.($_SESSION["tournamentDivision"] ?? null).'<br /> Date: '.($_SESSION["tournamentDate"] ?? null) .'</span></div></th> ';
 
-				$tournamentResultsHeader = $_SESSION['tournamentResultsHeader'];
-				$resultHeaderObj = unserialize($_SESSION['resultHeaderObj']);
+				$tournamentResultsHeader = ($_SESSION['tournamentResultsHeader'] ?? null);
+				$resultHeaderObj = unserialize(($_SESSION['resultHeaderObj'] ?? null));
 				$headerCount = 0;
 				if ($tournamentResultsHeader != null) {
 					foreach ($tournamentResultsHeader as $resultHeader) {
@@ -260,8 +240,8 @@
 						$colWidth = 75 / $colWidth;
 						
 						echo '<th width="'.$colWidth.'%" style="padding-left: none; border-bottom: 1px solid #000000;'; 
-						if ($rowCount % 2 == 0) echo ' background-color: #'.$_SESSION["primaryColumnColor"].';';
-						else echo ' background-color: #'.$_SESSION["secondaryRowColor"].';';
+						if ($rowCount % 2 == 0) echo ' background-color: #'.($_SESSION["primaryColumnColor"] ?? null).';';
+						else echo ' background-color: #'.($_SESSION["secondaryRowColor"] ?? null).';';
 						echo '" class="rotate"><div><span class="sortableTH">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;';
 						if ($headerObj->completedFlag == 1) echo '<img src="img/check_green.png" alt="check_green" height="20" width="20" class="unrotate">';
 						else echo '<img src="img/check_red.png" alt="check_red" height="20" width="20" class="unrotate">';	
@@ -270,9 +250,9 @@
 						$headerCount++;
 					}
 				}
-				echo '<th width="'. $colWidth.'%" style="border-bottom: 1px solid #000000;'; if ($rowCount % 2 == 0) echo ' background-color: #'.$_SESSION["primaryColumnColor"].'; '; else echo ' background-color: #'.$_SESSION["secondaryRowColor"].';'; echo '" class="rotate"><div><span class="sortableTH">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Total Score</span></div></th>';
+				echo '<th width="'. $colWidth.'%" style="border-bottom: 1px solid #000000;'; if ($rowCount % 2 == 0) echo ' background-color: #'.($_SESSION["primaryColumnColor"] ?? null).'; '; else echo ' background-color: #'.($_SESSION["secondaryRowColor"] ?? null).';'; echo '" class="rotate"><div><span class="sortableTH">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Total Score</span></div></th>';
 				$rowCount++;
-				echo '<th width="'. $colWidth.'%" style="border-bottom: 1px solid #000000;'; if ($rowCount % 2 == 0) echo ' background-color: #'.$_SESSION["primaryColumnColor"].'; '; else echo ' background-color: #'.$_SESSION["secondaryRowColor"].';'; echo '" class="rotate"><div><span class="sortableTH">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Final Rank</span></div></th> ';
+				echo '<th width="'. $colWidth.'%" style="border-bottom: 1px solid #000000;'; if ($rowCount % 2 == 0) echo ' background-color: #'.($_SESSION["primaryColumnColor"] ?? null).'; '; else echo ' background-color: #'.($_SESSION["secondaryRowColor"] ?? null).';'; echo '" class="rotate"><div><span class="sortableTH">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Final Rank</span></div></th> ';
 
 			echo '</tr></thead>';
 			echo '<tbody>';
@@ -281,23 +261,23 @@
 				$colCount = 0;
       			echo '<tr>'; //style="border-right: 1px solid #000000;
 				echo '<td width="5%" ';  
-					if ($rowCount % 2 == 0 && $colCount % 2 == 0) echo 'style="background-color: #'.$_SESSION["secondaryColumnColor"].';"'; 
-					else if ($rowCount % 2 != 0 && $colCount % 2 == 0) echo 'style="background-color: #'.$_SESSION["primaryColumnColor"].';"'; 
-					else if ($rowCount % 2 == 0 && $colCount % 2 != 0) echo 'style="background-color: #'.$_SESSION["primaryRowColor"].';"';	
-					else echo 'style="background-color: #'.$_SESSION["secondaryRowColor"].';"';
+					if ($rowCount % 2 == 0 && $colCount % 2 == 0) echo 'style="background-color: #'.($_SESSION["secondaryColumnColor"] ?? null).';"'; 
+					else if ($rowCount % 2 != 0 && $colCount % 2 == 0) echo 'style="background-color: #'.($_SESSION["primaryColumnColor"] ?? null).';"'; 
+					else if ($rowCount % 2 == 0 && $colCount % 2 != 0) echo 'style="background-color: #'.($_SESSION["primaryRowColor"] ?? null).';"';	
+					else echo 'style="background-color: #'.($_SESSION["secondaryRowColor"] ?? null).';"';
 				echo '><b>'.$resultRow['1'].'</b></td>';
 				$colCount++;
-				echo '<td width="20%" style="white-space: nowrap; overflow: hidden;  border-right: 1px solid #000000;'; if ($rowCount % 2 == 0) echo ' background-color: #'.$_SESSION["primaryRowColor"]; else echo ' background-color: #'.$_SESSION["secondaryRowColor"]; echo '"><b>
+				echo '<td width="20%" style="white-space: nowrap; overflow: hidden;  border-right: 1px solid #000000;'; if ($rowCount % 2 == 0) echo ' background-color: #'.($_SESSION["primaryRowColor"] ?? null); else echo ' background-color: #'.($_SESSION["secondaryRowColor"] ?? null); echo '"><b>
 				<div data-toggle="tooltip" title="'.$resultRow['2'].'">'.$resultRow['2'].'</div></b></td>';
 				$i = 3;
 				$colCount++;
 				while ($i < sizeof($resultRow)-1) {
 					echo '<td width="'.$colWidth.'%" style="'; 
 						if ($i == (sizeof($resultRow)-4)) echo 'border-right: 1px solid #000000; ';
-						if ($rowCount % 2 == 0 && $colCount % 2 == 0) echo 'background-color: #'.$_SESSION["secondaryColumnColor"].';'; 
-						else if ($rowCount % 2 != 0 && $colCount % 2 == 0) echo 'background-color: #'.$_SESSION["primaryColumnColor"].';';	
-						else if ($rowCount % 2 == 0 && $colCount % 2 != 0) echo 'background-color: #'.$_SESSION["primaryRowColor"].';';
-						else echo 'background-color: #'.$_SESSION["secondaryRowColor"].';';
+						if ($rowCount % 2 == 0 && $colCount % 2 == 0) echo 'background-color: #'.($_SESSION["secondaryColumnColor"] ?? null).';'; 
+						else if ($rowCount % 2 != 0 && $colCount % 2 == 0) echo 'background-color: #'.($_SESSION["primaryColumnColor"] ?? null).';';	
+						else if ($rowCount % 2 == 0 && $colCount % 2 != 0) echo 'background-color: #'.($_SESSION["primaryRowColor"] ?? null).';';
+						else echo 'background-color: #'.($_SESSION["secondaryRowColor"] ?? null).';';
 					echo '">'.$resultRow[$i].'</td>';
 					$i++;
 					$colCount++;
@@ -321,7 +301,7 @@
 		  Primary Row Color: <input type='text' class="primaryRowColor" id="primaryRowColor"/>
 		  <script>
 		  	$(".primaryRowColor").spectrum({
-				color: "<?php echo $_SESSION["primaryRowColor"]; ?>",
+				color: "<?php echo ($_SESSION["primaryRowColor"] ?? null); ?>",
 				showInitial: true,
 				showPalette: true,
 				palette: [ ['#D1ECD1', '#D1D1D1', '#FFFFFF'], ['#CEDCCE'] ],
@@ -334,7 +314,7 @@
 			Primary Column Color: <input type='text' class="primaryColumnColor" id="primaryColumnColor"/>
 			<script>
 			$(".primaryColumnColor").spectrum({
-				color: "<?php echo $_SESSION["primaryColumnColor"]; ?>",
+				color: "<?php echo ($_SESSION["primaryColumnColor"] ?? null); ?>",
 				showInitial: true,
 				showPalette: true,
 				palette: [ ['#D1ECD1', '#D1D1D1', '#FFFFFF'], ['#CEDCCE'] ],
@@ -347,7 +327,7 @@
 		  Seconday Row Color: <input type='text' class="secondaryRowColor" id="secondaryRowColor"/>
 		  <script>
 		  	$(".secondaryRowColor").spectrum({
-				color: "<?php echo $_SESSION["secondaryRowColor"]; ?>",
+				color: "<?php echo ($_SESSION["secondaryRowColor"] ?? null); ?>",
 				showInitial: true,
 				showPalette: true,
 				palette: [ ['#D1ECD1', '#D1D1D1', '#FFFFFF'], ['#CEDCCE'] ],
@@ -360,7 +340,7 @@
 		Seconday Column Color: <input type='text' class="secondaryColumnColor" id="secondaryColumnColor"/>
 		  <script>
 		  	$(".secondaryColumnColor").spectrum({
-				color: "<?php echo $_SESSION["secondaryColumnColor"]; ?>",
+				color: "<?php echo ($_SESSION["secondaryColumnColor"] ?? null); ?>",
 				showInitial: true,
 				showPalette: true,
 				palette: [ ['#D1ECD1', '#D1D1D1', '#FFFFFF'], ['#CEDCCE'] ],
@@ -391,7 +371,7 @@
     </script>
     
     <?php 
-    	if ($_SESSION['savesuccessEvent'] != null and $_SESSION['savesuccessEvent'] == '1') { ?>
+    	if (($_SESSION['savesuccessEvent'] ?? null) != null and ($_SESSION['savesuccessEvent'] ?? null) == '1') { ?>
     	<script type="text/javascript">saveMessage('Event');</script>
    	<?php $_SESSION['savesuccessEvent'] = null; } ?> 	
     

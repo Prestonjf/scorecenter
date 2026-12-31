@@ -1,26 +1,5 @@
 <?php 
-/**
- * Tournament Score Center (TSC) - Tournament scoring web application.
- * Copyright (C) 2019  Preston Frazier
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this program.  If not, see http://www.gnu.org/licenses/.
- *    
- * @package: Tournament Score Center (TSC) - Tournament scoring web application.
- * @version: 1.19.1, 01.13.2019
- * @author: Preston Frazier http://scorecenter.prestonsproductions.com/index.php 
- * @license: http://www.gnu.org/licenses/gpl-3.0.en.html GPLv3
- */
+
     	
 	
 session_start(); 
@@ -43,7 +22,7 @@ include_once(__DIR__ . '/../src/logon_check.php');
 	
 	// Edit or Readonly
 	$disable = '';
-	if ($_SESSION["disableRecord"] != null and $_SESSION["disableRecord"] == 1) {
+	if (($_SESSION["disableRecord"] ?? null) != null and ($_SESSION["disableRecord"] ?? null) == 1) {
 		$disable = 'disabled';	
 	}
 	
@@ -60,7 +39,7 @@ include_once(__DIR__ . '/../src/logon_check.php');
    });
 
 	function validate() {
-		var eventId = <?php if ($_SESSION["eventId"] == null or $_SESSION["eventId"] == '') echo '-1'; else echo $_SESSION["eventId"]; ?>;
+		var eventId = <?php if (($_SESSION["eventId"] ?? null) == null or ($_SESSION["eventId"] ?? null) == '') echo '-1'; else echo ($_SESSION["eventId"] ?? null); ?>;
 		if ($('#eventName').val().trim() == '') {
 			displayError("<strong>Validation Error:</strong> Event name is required.");
 			return false;
@@ -119,22 +98,22 @@ include_once(__DIR__ . '/../src/logon_check.php');
 	<tr>
 	<td width="40%"><label for="eventName">Event Name:<span class="red">*</span></label></td>
 	<td width="60%">
-	<input type="text" size="40" class="form-control" name="eventName" id="eventName" <?php echo $disable; ?> value="<?php echo $_SESSION["eventName"];?>">
+	<input type="text" size="40" class="form-control" name="eventName" id="eventName" <?php echo $disable; ?> value="<?php echo ($_SESSION["eventName"] ?? null);?>">
 	</td>
 	</tr>
 	<tr>
 	<td width="40%"><label for="officialEventFlag">Official Event: </label></td>
-	<td width="60%"><input type="checkbox" id="officialEventFlag" name="officialEventFlag" <?php if ($_SESSION["officialEventFlag"] == 1) echo 'checked'; ?> value="1" <?php if (getCurrentRole() != 'SUPERUSER') echo 'disabled'; ?>> 
+	<td width="60%"><input type="checkbox" id="officialEventFlag" name="officialEventFlag" <?php if (($_SESSION["officialEventFlag"] ?? null) == 1) echo 'checked'; ?> value="1" <?php if (getCurrentRole() != 'SUPERUSER') echo 'disabled'; ?>> 
 	</td>
 	</tr>
 	<tr>
 	<td><label for="eventName">Winning Scoring System (For Auto Calculation):<span class="red">*</span></label></td>
 	<td>
-	<input type="radio" name="scoreSystemCode" id="scoreSystemCode1" value="HIGHRAW" <?php echo $disable; ?>  <?php if ($_SESSION["scoreSystemCode"] =='HIGHRAW' or $_SESSION["scoreSystemCode"] == null) echo 'checked';?>> <label for="scoreSystemCode1">High Raw Score</label><br />
-	<input type="radio" name="scoreSystemCode" id="scoreSystemCode2" value="HIGHRAWTIER" <?php echo $disable; ?>  <?php if ($_SESSION["scoreSystemCode"] =='HIGHRAWTIER') echo 'checked';?>> <label for="scoreSystemCode2">High Raw Score / Tier Ranked</label><br />
-	<input type="radio" name="scoreSystemCode" id="scoreSystemCode3" value="LOWRAW" <?php echo $disable; ?>  <?php if ($_SESSION["scoreSystemCode"] =='LOWRAW') echo 'checked';?>> <label for="scoreSystemCode3">Low Raw Score</label><br />
-	<input type="radio" name="scoreSystemCode" id="scoreSystemCode4" value="LOWRAWTIER" <?php echo $disable; ?>  <?php if ($_SESSION["scoreSystemCode"] =='LOWRAWTIER') echo 'checked';?>> <label for="scoreSystemCode4">Low Raw Score / Tier Ranked</label><br />
-	<input type="radio" name="scoreSystemCode" id="scoreSystemCode5" value="HIGHRAWTIER4LOW" <?php echo $disable; ?>  <?php if ($_SESSION["scoreSystemCode"] =='HIGHRAWTIER4LOW') echo 'checked';?>> <label for="scoreSystemCode5">High Raw Score / Tier Ranked / 4th Tier Low</label><br />
+	<input type="radio" name="scoreSystemCode" id="scoreSystemCode1" value="HIGHRAW" <?php echo $disable; ?>  <?php if (($_SESSION["scoreSystemCode"] ?? null) =='HIGHRAW' or ($_SESSION["scoreSystemCode"] ?? null) == null) echo 'checked';?>> <label for="scoreSystemCode1">High Raw Score</label><br />
+	<input type="radio" name="scoreSystemCode" id="scoreSystemCode2" value="HIGHRAWTIER" <?php echo $disable; ?>  <?php if (($_SESSION["scoreSystemCode"] ?? null) =='HIGHRAWTIER') echo 'checked';?>> <label for="scoreSystemCode2">High Raw Score / Tier Ranked</label><br />
+	<input type="radio" name="scoreSystemCode" id="scoreSystemCode3" value="LOWRAW" <?php echo $disable; ?>  <?php if (($_SESSION["scoreSystemCode"] ?? null) =='LOWRAW') echo 'checked';?>> <label for="scoreSystemCode3">Low Raw Score</label><br />
+	<input type="radio" name="scoreSystemCode" id="scoreSystemCode4" value="LOWRAWTIER" <?php echo $disable; ?>  <?php if (($_SESSION["scoreSystemCode"] ?? null) =='LOWRAWTIER') echo 'checked';?>> <label for="scoreSystemCode4">Low Raw Score / Tier Ranked</label><br />
+	<input type="radio" name="scoreSystemCode" id="scoreSystemCode5" value="HIGHRAWTIER4LOW" <?php echo $disable; ?>  <?php if (($_SESSION["scoreSystemCode"] ?? null) =='HIGHRAWTIER4LOW') echo 'checked';?>> <label for="scoreSystemCode5">High Raw Score / Tier Ranked / 4th Tier Low</label><br />
 	</td>
 	</tr>
 	
@@ -144,7 +123,7 @@ include_once(__DIR__ . '/../src/logon_check.php');
 	</tr>
 	<tr>
 		<td colspan="2">
-			<textarea class="form-control"  name="eventDescription" id="eventDescription" spellcheck="true" rows="5" cols="100" <?php echo $disable; ?>><?php echo $_SESSION["eventDescription"];?></textarea>
+			<textarea class="form-control"  name="eventDescription" id="eventDescription" spellcheck="true" rows="5" cols="100" <?php echo $disable; ?>><?php echo ($_SESSION["eventDescription"] ?? null);?></textarea>
 		</td>
 	</tr>
 	</table>
@@ -152,7 +131,7 @@ include_once(__DIR__ . '/../src/logon_check.php');
 	<hr>
 	
 	<?php if ($disable != 'disabled') { ?>
-		<button type="submit" class="btn btn-xs btn-danger" name="saveEvent" onclick="return validate();" value="<?php echo $_SESSION["eventId"];?>">Save</button>
+		<button type="submit" class="btn btn-xs btn-danger" name="saveEvent" onclick="return validate();" value="<?php echo ($_SESSION["eventId"] ?? null);?>">Save</button>
  	<?php } ?>
  	<button type="submit" class="btn btn-xs btn-primary" name="cancelEvent" value="0">Cancel</button>
 
@@ -169,7 +148,7 @@ include_once(__DIR__ . '/../src/logon_check.php');
     <script src="js/bootstrap.min.js"></script>
     
     <?php 
-    	if ($_SESSION['saveEventError'] != null and $_SESSION['saveEventError'] == '1') { ?>
+    	if (($_SESSION['saveEventError'] ?? null) != null and ($_SESSION['saveEventError'] ?? null) == '1') { ?>
     	<script type="text/javascript">displayError("<strong>Cannot Add Event:</strong> Event has already been added.");</script>
    	<?php $_SESSION['saveEventError'] = null; } ?> 	
     

@@ -1,26 +1,5 @@
 <?php
-/**
- * Tournament Score Center (TSC) - Tournament scoring web application.
- * Copyright (C) 2019  Preston Frazier
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this program.  If not, see http://www.gnu.org/licenses/.
- *    
- * @package: Tournament Score Center (TSC) - Tournament scoring web application.
- * @version: 1.19.1, 01.13.2019  
- * @author: Preston Frazier http://scorecenter.prestonsproductions.com/index.php 
- * @license: http://www.gnu.org/licenses/gpl-3.0.en.html GPLv3
- */
+
     
 		
 	session_start(); 
@@ -103,7 +82,7 @@
 		<button type="submit" class="btn btn-xs btn-warning" name="searchTeam">Search</button>
 		<button type="button" class="btn btn-xs btn-warning" name="clearSearchEvent" onclick="clearFilterCriteria()">Clear</button>
 <br><br>
-		<?php paginationHeader($_SESSION["teamsList"]); ?>
+		<?php paginationHeader(($_SESSION["teamsList"] ?? null)); ?>
         <table class="table table-hover">
         <thead>
             <tr>
@@ -116,8 +95,8 @@
         </thead>
         <tbody>
          <?php 
-         if ($_SESSION["teamsList"] != null) {
-			foreach ($_SESSION["teamsList"] as $index => $team) {
+         if (($_SESSION["teamsList"] ?? null) != null) {
+			foreach (($_SESSION["teamsList"] ?? null) as $index => $team) {
 					paginationRow($index);
 					echo '<td>'; echo $team['1']; echo '</td>';
 					echo '<td>'; echo $team['2']; echo '</td>';
@@ -138,7 +117,7 @@
         ?>
           </tbody>
           </table>
-           <?php paginationFooter($_SESSION["teamsList"]); ?>
+           <?php paginationFooter(($_SESSION["teamsList"] ?? null)); ?>
 		<button type="submit" class="btn btn-xs btn-primary" name="addNewTeam" value="0">Add Team</button>
 
       <hr>
@@ -154,13 +133,13 @@
     <script src="js/bootstrap.min.js"></script>
     
     <?php 
-    	if ($_SESSION['savesuccessTeam'] != null and $_SESSION['savesuccessTeam'] == '1') { ?>
+    	if (($_SESSION['savesuccessTeam'] ?? null) != null and ($_SESSION['savesuccessTeam'] ?? null) == '1') { ?>
     	<script type="text/javascript">saveMessage('Team');</script>
    	<?php $_SESSION['savesuccessTeam'] = null; } ?>
-   	   	<?php if ($_SESSION['deleteTeamSuccess'] != null and $_SESSION['deleteTeamSuccess'] == '1') { ?>
+   	   	<?php if (($_SESSION['deleteTeamSuccess'] ?? null) != null and ($_SESSION['deleteTeamSuccess'] ?? null) == '1') { ?>
     	<script type="text/javascript">displaySuccess("<strong>Team Deleted:</strong> Team has been deleted.");</script>
    	<?php $_SESSION['deleteTeamSuccess'] = null; } ?>  
-   	<?php if ($_SESSION['deleteTeamError'] != null and $_SESSION['deleteTeamError'] == '1') { ?>
+   	<?php if (($_SESSION['deleteTeamError'] ?? null) != null and ($_SESSION['deleteTeamError'] ?? null) == '1') { ?>
     	<script type="text/javascript">displayError("<strong>Cannot Delete Team:</strong> Team is linked to existing tournaments.");</script>
    	<?php $_SESSION['deleteTeamError'] = null; } ?> 
     

@@ -1,26 +1,5 @@
 <?php 
-/**
- * Tournament Score Center (TSC) - Tournament scoring web application.
- * Copyright (C) 2019  Preston Frazier
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this program.  If not, see http://www.gnu.org/licenses/.
- *    
- * @package: Tournament Score Center (TSC) - Tournament scoring web application.
- * @version: 1.19.1, 01.13.2019 
- * @author: Preston Frazier http://scorecenter.prestonsproductions.com/index.php 
- * @license: http://www.gnu.org/licenses/gpl-3.0.en.html GPLv3
- */
+
     
 	
 session_start(); 
@@ -76,7 +55,7 @@ require_once(__DIR__ . '/../config/login.php');
   </head>
   <body>
   <?php include_once __DIR__ . '/../src/navbar.php'; ?>
-  <?php $userSessionInfo = unserialize($_SESSION["userSessionInfo"]); ?>
+  <?php $userSessionInfo = unserialize(($_SESSION["userSessionInfo"] ?? null)); ?>
   <h1></h1>
   
      <div class="container">
@@ -105,7 +84,6 @@ require_once(__DIR__ . '/../config/login.php');
         <div class="col-xs-7 col-sm-4 sidebar-offcanvas" id="sidebar" style="height:auto;">
           <div class="list-group">
             <span class="list-group-item active">Information</span>
-            <!--<a href="http://scorecenter.prestonsproductions.com/" target="_blank" class="list-group-item">Tournament Score Center Help</a>-->
             <a href="#" id="quote" class="list-group-item">
 	            <table>
 		        	<tr><td><b>Username:&nbsp;</b></td><td><?php echo $userSessionInfo->getUserName() ?></td></tr>
@@ -237,14 +215,14 @@ require_once(__DIR__ . '/../config/login.php');
 					LEFT JOIN TEAM_EVENT_SCORE TES on TES.TOURN_EVENT_ID=TE.TOURN_EVENT_ID AND TES.SCORE IS NOT NULL									
 					WHERE TE.USER_ID = ".$userSessionInfo->getUserId(); 
 					
-					if ($_SESSION["userEventDate"] != null and $_SESSION["userEventDate"] != '') { 
-					 	$date1 = strtotime($_SESSION["userEventDate"]); 			
+					if (($_SESSION["userEventDate"] ?? null) != null and ($_SESSION["userEventDate"] ?? null) != '') { 
+					 	$date1 = strtotime(($_SESSION["userEventDate"] ?? null)); 			
  						$date = date('Y-m-d', $date1 );
 						$query = $query . " AND T.DATE = '".$date."' ";
 					}
 					
-					if ($_SESSION["userTournament"] != null and $_SESSION["userTournament"] != '') {
-						$query = $query . " AND T.TOURNAMENT_ID = " . $_SESSION["userTournament"];
+					if (($_SESSION["userTournament"] ?? null) != null and ($_SESSION["userTournament"] ?? null) != '') {
+						$query = $query . " AND T.TOURNAMENT_ID = " . ($_SESSION["userTournament"] ?? null);
 					}
 					
 					$query = $query ." GROUP BY EVENT_ID,eNAME, TRIAL_EVENT_FLAG,TOURN_EVENT_ID, NUMBER_TEAMS
@@ -320,14 +298,14 @@ require_once(__DIR__ . '/../config/login.php');
 					INNER JOIN TEAM_COACH TC ON TC.TEAM_ID=TT.TEAM_ID								
 					WHERE TC.USER_ID = ".$userSessionInfo->getUserId();
 					
-					if ($_SESSION["userEventDate"] != null and $_SESSION["userEventDate"] != '') { 
-					 	$date1 = strtotime($_SESSION["userEventDate"]); 			
+					if (($_SESSION["userEventDate"] ?? null) != null and ($_SESSION["userEventDate"] ?? null) != '') { 
+					 	$date1 = strtotime(($_SESSION["userEventDate"] ?? null)); 			
  						$date = date('Y-m-d', $date1 );
 						$query = $query . " AND T.DATE = '".$date."' ";
 					}
 					
-					if ($_SESSION["userTournament"] != null and $_SESSION["userTournament"] != '') {
-						$query = $query . " AND T.TOURNAMENT_ID = " . $_SESSION["userTournament"];
+					if (($_SESSION["userTournament"] ?? null) != null and ($_SESSION["userTournament"] ?? null) != '') {
+						$query = $query . " AND T.TOURNAMENT_ID = " . ($_SESSION["userTournament"] ?? null);
 					}
 					
 					$query = $query ." ORDER BY T.DATE DESC, UPPER(T.NAME) ASC "; 
@@ -365,18 +343,18 @@ require_once(__DIR__ . '/../config/login.php');
     </div><!--/.container-->
     
     
-    <?php if ($_SESSION['savesuccessScore'] != null and $_SESSION['savesuccessScore'] == '1') { ?>
+    <?php if (($_SESSION['savesuccessScore'] ?? null) === '1') { ?>
     	<script type="text/javascript">displaySuccess('<strong>Saved: </strong>Event Scores have been saved successfully!');</script>
    	<?php $_SESSION['savesuccessScore'] = null; $_SESSION["accountUpdateSuccess"] = null; } ?> 
    	
-   	<?php if ($_SESSION['accountCreationSuccess'] != null and $_SESSION['accountCreationSuccess'] == '1') { ?>
+   	<?php if (($_SESSION['accountCreationSuccess'] ?? null) === '1') { ?>
     	<script type="text/javascript">displaySuccess('<strong>Saved: </strong>Account has been created successfully!');</script>
    	<?php $_SESSION['accountCreationSuccess'] = null; } ?>
    	
-   	<?php if ($_SESSION['accountUpdateSuccess'] != null and $_SESSION['accountUpdateSuccess'] == '1') { ?>
+   	<?php if (($_SESSION['accountUpdateSuccess'] ?? null) === '1') { ?>
     	<script type="text/javascript">displaySuccess('<strong>Saved: </strong>Account has been updated successfully!');</script>
    	<?php $_SESSION['accountUpdateSuccess'] = null; } ?>
-	<?php if ($_SESSION['savesuccessUtilities'] != null and $_SESSION['savesuccessUtilities'] == '1') { ?>
+	<?php if (($_SESSION['savesuccessUtilities'] ?? null) === '1') { ?>
     	<script type="text/javascript">displaySuccess('<strong>Saved: </strong>Utilities have been updated successfully!');</script>
    	<?php $_SESSION['savesuccessUtilities'] = null; } ?>
    	

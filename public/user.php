@@ -1,27 +1,4 @@
 <?php
-/**
- * Tournament Score Center (TSC) - Tournament scoring web application.
- * Copyright (C) 2019  Preston Frazier
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this program.  If not, see http://www.gnu.org/licenses/.
- *
- * @package: Tournament Score Center (TSC) - Tournament scoring web application.
- * @version: 1.19.1, 01.13.2019
- * @author: Preston Frazier http://scorecenter.prestonsproductions.com/index.php
- * @license: http://www.gnu.org/licenses/gpl-3.0.en.html GPLv3
- */
-
 
 	session_start();
 	include_once(__DIR__ . '/../src/score_center_objects.php');
@@ -44,7 +21,7 @@
 	// Edit or Readonly
 	$disabled = '';
 	$disable = false;
-	if (($_SESSION["pageCommand"] != null and ($_SESSION["pageCommand"] == 'selectCoach' || $_SESSION["pageCommand"] == 'selectVerifier' || $_SESSION["pageCommand"] == 'selectSupervisor')) || getCurrentRole() == 'ADMIN') {
+	if ((($_SESSION["pageCommand"] ?? null) != null and (($_SESSION["pageCommand"] ?? null) == 'selectCoach' || ($_SESSION["pageCommand"] ?? null) == 'selectVerifier' || ($_SESSION["pageCommand"] ?? null) == 'selectSupervisor')) || getCurrentRole() == 'ADMIN') {
 		$disabled = 'disabled';
 		$disable = true;
 	}
@@ -67,7 +44,7 @@
 	});
 
 	function clearFilterCriteria() {
-		var command = '<?php echo $_SESSION["pageCommand"]; ?>';
+		var command = '<?php echo ($_SESSION["pageCommand"] ?? null); ?>';
 
 		document.getElementById('userFirstName').value = '';
 		document.getElementById('userLastName').value = '';
@@ -110,7 +87,7 @@
 		<br>
 		<br>
 
-		<?php paginationHeader($_SESSION["userList"]); ?>
+		<?php paginationHeader(($_SESSION["userList"] ?? null)); ?>
         <table class="table table-hover">
         <thead>
             <tr>
@@ -122,8 +99,8 @@
         </thead>
         <tbody>
          <?php
-         if ($_SESSION["userList"] != null) {
-			foreach ($_SESSION["userList"] as $index => $user) {
+         if (($_SESSION["userList"] ?? null) != null) {
+			foreach (($_SESSION["userList"] ?? null) as $index => $user) {
       			paginationRow($index);
       			echo '<td>'; echo $user['2'].', '. $user['1']; echo '</td>';
       			echo '<td>'; echo $user['3']; echo '</td>';
@@ -141,10 +118,10 @@
         ?>
           </tbody>
           </table>
-		<?php paginationFooter($_SESSION["userList"]);
+		<?php paginationFooter(($_SESSION["userList"] ?? null));
 
-		if ($disable) echo '<button type="submit" class="btn btn-xs btn-primary" name="adminCreateUser" value="'.$_SESSION["pageCommand"].'">Create User</button> ';
-		echo '<button type="submit" class="btn btn-xs btn-primary" name="cancelSelectUser" value="'.$_SESSION["pageCommand"].'">Cancel</button>';
+		if ($disable) echo '<button type="submit" class="btn btn-xs btn-primary" name="adminCreateUser" value="'.($_SESSION["pageCommand"] ?? null).'">Create User</button> ';
+		echo '<button type="submit" class="btn btn-xs btn-primary" name="cancelSelectUser" value="'.($_SESSION["pageCommand"] ?? null).'">Cancel</button>';
 		?>
 
 
@@ -161,12 +138,12 @@
     <script src="js/bootstrap.min.js"></script>
 
     <?php
-    	if ($_SESSION['savesuccessUser'] != null and $_SESSION['savesuccessUser'] == '1') { ?>
+    	if (($_SESSION['savesuccessUser'] ?? null) != null and ($_SESSION['savesuccessUser'] ?? null) == '1') { ?>
     	<script type="text/javascript">displaySuccess('<strong>Saved: </strong>User has been updated successfully!');</script>
    	<?php $_SESSION['savesuccessUser'] = null; } ?>
 
     <?php
-    	if ($_SESSION['deletesuccessUser'] != null and $_SESSION['deletesuccessUser'] == '1') { ?>
+    	if (($_SESSION['deletesuccessUser'] ?? null) != null and ($_SESSION['deletesuccessUser'] ?? null) == '1') { ?>
     	<script type="text/javascript">displaySuccess('<strong>Saved: </strong>User has been deleted successfully!');</script>
    	<?php $_SESSION['deletesuccessUser'] = null; } ?>
 
